@@ -84,10 +84,10 @@ export const curriculum: Semester[] = [
         refs: [`${SV}/Giải tích 1`, `${GH}/Năm 1/Giải tích 1`],
         // Tên chương theo slide giảng viên (02_Slide_Bai_Giang/Chuong 1–5.pdf)
         chapters: [
-          { slug: "chuong-1", number: 1, title: "Các tập số, dãy số, hàm số" },
-          { slug: "chuong-2", number: 2, title: "Giới hạn hàm số một biến" },
-          { slug: "chuong-3", number: 3, title: "Phép tính vi phân" },
-          { slug: "chuong-4", number: 4, title: "Phép tính tích phân" },
+          { slug: "chuong-1", number: 1, title: "Các tập số, số phức, dãy số" },
+          { slug: "chuong-2", number: 2, title: "Giới hạn và liên tục của hàm một biến" },
+          { slug: "chuong-3", number: 3, title: "Phép tính vi phân hàm một biến" },
+          { slug: "chuong-4", number: 4, title: "Phép tính tích phân hàm một biến" },
           { slug: "chuong-5", number: 5, title: "Lý thuyết chuỗi" },
         ],
       },

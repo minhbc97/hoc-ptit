@@ -1,9 +1,26 @@
-/**
- * Các chương đã có bài giảng trên web, theo môn. Thêm slug chương vào đây khi
- * soạn xong bài giảng tương ứng trong content/<môn>/<chương>/.
- */
-export const LECTURES: Record<string, string[]> = {};
+import type { LectureChapter } from "./types";
+import { chuong1 } from "./giai-tich-1/chuong-1";
+import { chuong2 } from "./giai-tich-1/chuong-2";
+import { chuong3 } from "./giai-tich-1/chuong-3";
+import { chuong4 } from "./giai-tich-1/chuong-4";
+import { chuong5 } from "./giai-tich-1/chuong-5";
+
+/** Các chương đã có bài giảng trên web. Thêm chương mới vào đây khi soạn xong. */
+const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5];
+
+export const LECTURES: Record<string, string[]> = CHAPTERS.reduce<Record<string, string[]>>((acc, c) => {
+  (acc[c.subject] ??= []).push(c.slug);
+  return acc;
+}, {});
 
 export function lectureCount(subject: string): number {
   return LECTURES[subject]?.length ?? 0;
+}
+
+export function findChapter(subject: string, slug: string) {
+  return CHAPTERS.find((c) => c.subject === subject && c.slug === slug);
+}
+
+export function allChapters() {
+  return CHAPTERS;
 }

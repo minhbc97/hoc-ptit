@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,15 @@ export async function generateMetadata({ params }: PageProps<"/mon/[slug]">): Pr
   return { title: findSubject(slug)?.name ?? "Môn học" };
 }
 
-export default async function SubjectPage({ params }: PageProps<"/mon/[slug]">) {
+export default function SubjectPage({ params }: PageProps<"/mon/[slug]">) {
+  return (
+    <Suspense fallback={<div className="page" aria-busy="true" />}>
+      <SubjectPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function SubjectPageContent({ params }: Pick<PageProps<"/mon/[slug]">, "params">) {
   const { slug } = await params;
   const subject = findSubject(slug);
   if (!subject) notFound();

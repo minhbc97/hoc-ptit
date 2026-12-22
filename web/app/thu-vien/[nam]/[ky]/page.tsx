@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Library } from "@/components/library";
@@ -17,7 +18,15 @@ export async function generateMetadata({ params }: PageProps<"/thu-vien/[nam]/[k
   return { title: s ? `Năm ${s.year} · Kỳ ${s.term}` : "Thư viện" };
 }
 
-export default async function SemesterPage({ params }: PageProps<"/thu-vien/[nam]/[ky]">) {
+export default function SemesterPage({ params }: PageProps<"/thu-vien/[nam]/[ky]">) {
+  return (
+    <Suspense fallback={<div className="page" aria-busy="true" />}>
+      <SemesterPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function SemesterPageContent({ params }: Pick<PageProps<"/thu-vien/[nam]/[ky]">, "params">) {
   const { nam, ky } = await params;
   const semester = find(nam, ky);
   if (!semester) notFound();
