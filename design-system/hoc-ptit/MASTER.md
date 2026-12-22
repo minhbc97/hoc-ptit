@@ -56,7 +56,25 @@ Lệnh `--design-system` gợi ý Claymorphism, màu tím `#7C3AED` và font Bal
 - **Keycap:** phím tắt hiển thị dạng `Space`, `←`, `→`, `1`–`4`, `/`.
 - **Ô trắc nghiệm (chữ ký):** tròn 32px, viền `--fg-2`. Khi tô thì nền `--pencil`, chữ đảo màu. Khi chấm: đúng có viền xanh + dấu ✓ vẽ bằng SVG, sai có gạch đỏ.
 - **Chấm trạng thái môn:** đã xong (xanh lá, đặc), đang học (mực, đặc), sắp học (rỗng).
-- **Icon:** lucide, 18px, nét 1.5, lấy màu của vai trò chữ.
+- **Icon:** [Radix Icons](https://www.radix-ui.com/icons) qua gói `@radix-ui/react-icons` (đã cài trong `web/`).
+  - Giữ cỡ gốc **15px**, được vẽ trên lưới 15×15. Không phóng lên 16/18px vì nét sẽ bị nhòe; nếu cần to hơn thì nhân đúng 2 lần (30px).
+  - Màu lấy theo vai trò chữ (`currentColor`), thường là `--fg-2` hoặc `--fg-3`. Icon không có màu riêng.
+  - Khoảng cách tới nhãn 8px, mọi icon trong một danh sách thẳng một cột.
+  - Bảng tra cố định cho app:
+
+    | Việc | Icon |
+    |---|---|
+    | Tìm | `MagnifyingGlassIcon` |
+    | Điều hướng | `ChevronLeftIcon`, `ChevronRightIcon` |
+    | Đã xong, đúng | `CheckIcon` |
+    | Đồng hồ thi | `CountdownTimerIcon` |
+    | Đánh dấu xem lại (Radix không có lá cờ) | `BookmarkIcon` / `BookmarkFilledIcon` |
+    | Sáng / tối | `SunIcon`, `MoonIcon` |
+    | Tài liệu PDF, video | `FileTextIcon`, `VideoIcon` |
+    | Bài giảng | `ReaderIcon` |
+    | Flashcard, ghép cặp, tốc độ | `CardStackIcon`, `ShuffleIcon`, `LightningBoltIcon` |
+    | Thi thử | `TargetIcon` |
+    | Làm lại | `ResetIcon` |
 
 ## 5. Bốn khu vực
 
