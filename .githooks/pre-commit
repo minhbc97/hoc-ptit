@@ -1,0 +1,20 @@
+#!/bin/sh
+# Chặn commit file > 50 MB và file có MSSV / bài nộp cá nhân.
+# Bật bằng: git config core.hooksPath .githooks
+limit=52428800
+fail=0
+git diff --cached --name-only --diff-filter=ACMR -z | while IFS= read -r -d '' f; do
+  case "$f" in
+    *B26DTCN*|*04_Bai_Nop/*)
+      echo "CHẶN: file cá nhân/MSSV: $f" >&2; exit 1 ;;
+  esac
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$limit" ]; then
+    echo "CHẶN: file > 50MB ($size bytes): $f" >&2; exit 1
+  fi
+done || fail=1
+if [ "$fail" -ne 0 ]; then
+  echo "Commit bị hủy bởi .githooks/pre-commit" >&2
+  exit 1
+fi
+exit 0

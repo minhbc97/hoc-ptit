@@ -1,0 +1,44 @@
+# ===== Kho tài liệu gốc: KHÔNG BAO GIỜ đưa lên Git =====
+/01_Chuong_Trinh_Chinh_Thuc/
+/02_Kho_Tai_Lieu_Tham_Khao/
+
+# ===== Phòng hờ khi tài liệu bị copy nhầm vào chỗ khác =====
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.rar
+*.zip
+*.7z
+*.mp4
+*.wmv
+*.mkv
+*.mov
+*.avi
+**/04_Bai_Nop/
+*B26DTCN*
+
+# ===== Next.js (app nằm trong web/) =====
+node_modules/
+/web/.next/
+/web/out/
+/web/next-env.d.ts
+/web/.content-collections/
+/web/content/_generated/
+/web/public/sw.js
+/web/public/swe-worker*.js
+*.tsbuildinfo
+.vercel
+.env*
+!.env.example
+npm-debug.log*
+
+# ===== Công cụ & hệ điều hành =====
+.claude/worktrees/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
