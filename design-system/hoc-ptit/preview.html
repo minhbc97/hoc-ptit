@@ -3,12 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Học PTIT — Design System v0.2</title>
+<title>Học PTIT — Design System v1.0</title>
 <!-- Chạy offline 100%: font và KaTeX lấy từ web/node_modules (cần chạy npm install trong web/ trước) -->
-<link rel="stylesheet" href="../../web/node_modules/@fontsource/be-vietnam-pro/400.css">
-<link rel="stylesheet" href="../../web/node_modules/@fontsource/be-vietnam-pro/500.css">
-<link rel="stylesheet" href="../../web/node_modules/@fontsource/be-vietnam-pro/600.css">
-<link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/literata/opsz.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/jetbrains-mono/index.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/baloo-2/wght.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/nunito/wght.css">
@@ -454,9 +450,9 @@
 <body>
 
 <header class="topbar">
-  <div class="brand"><span class="brand-mark" data-icon="reader"></span><b>Học PTIT</b><span>Design System v0.2 · bản chờ duyệt</span></div>
+  <div class="brand"><span class="brand-mark" data-icon="reader"></span><b>Học PTIT</b><span>Design System v1.0 · Clay · đã chốt</span></div>
   <div class="tools">
-    <div class="tabs" role="tablist" aria-label="Phong cách" id="styleTabs"><button aria-selected="true" data-s="clay">Clay</button><button aria-selected="false" data-s="minimal">Tối giản</button></div>
+    <div id="styleTabs" hidden><button data-s="clay"></button><button data-s="minimal"></button></div>
     <button class="btn btn-secondary btn-sm" id="fontDown" aria-label="Giảm cỡ chữ">A−</button>
     <span class="mono muted" id="fontSize" style="font-size:var(--text-xs);width:36px;text-align:center">100%</span>
     <button class="btn btn-secondary btn-sm" id="fontUp" aria-label="Tăng cỡ chữ">A+</button>

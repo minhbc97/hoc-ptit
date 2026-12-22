@@ -1,4 +1,4 @@
-# Học PTIT — Design System v0.2 (bản chờ duyệt)
+# Học PTIT — Design System v1.0 (đã chốt 22/12/2026: phong cách Clay)
 
 Đây là nguồn chuẩn duy nhất cho giao diện. Mỗi trang đọc file này trước. Nếu có `pages/<trang>.md` thì quy tắc trong đó được ưu tiên.
 Token nằm ở [`tokens.css`](tokens.css), bản xem trước tương tác ở [`preview.html`](preview.html).
@@ -21,7 +21,7 @@ Lệnh `--design-system` gợi ý Claymorphism, màu tím `#7C3AED` và font Bal
 
 ### v0.2: phong cách Clay theo demo người dùng chọn
 
-Người dùng chọn phong cách của demo [uupm.cc/demo/educational-platform](https://www.uupm.cc/demo/educational-platform). Clay là lớp phủ lên token gốc, bật bằng `<html data-style="clay">`. Bản Tối giản v0.1 vẫn giữ để so sánh. Các phần chữ ký (ô tròn A/B/C/D), bố cục 4 khu vực và quy tắc tiếp cận không đổi.
+Người dùng chọn phong cách của demo [uupm.cc/demo/educational-platform](https://www.uupm.cc/demo/educational-platform). Người dùng đã chốt Clay. **Mọi giá trị ở bảng dưới thắng các giá trị Tối giản ở mục 1–3** (các mục đó giữ lại làm lịch sử). Trong app, token Clay là mặc định ở `web/app/tokens.css`, không cần `data-style`. Các phần chữ ký (ô tròn A/B/C/D), bố cục 4 khu vực và quy tắc tiếp cận không đổi.
 
 | | Demo | Học PTIT (Clay) |
 |---|---|---|
@@ -59,7 +59,7 @@ Người dùng chọn phong cách của demo [uupm.cc/demo/educational-platform]
 
 ### Font ở phong cách Clay (kiểm tra 22/12/2026)
 
-Đã cài và render thử bằng [`font-test.html`](font-test.html):
+Đã cài và render thử chữ Việt (file thử đã xoá sau khi chốt):
 
 - **Fredoka:** gói chỉ có `latin`, `latin-ext`, `hebrew`. Chữ "ỳ" rơi sang font khác nét mảnh, "Ô" hiện lệch dấu. Không dùng.
 - **DM Sans:** gói chỉ có `latin`, `latin-ext`. Chữ "ỉ", "ử" rơi font. Không dùng.

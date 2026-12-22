@@ -6,16 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "scan": "tsx scripts/scan-docs.ts"
   },
   "dependencies": {
     "@content-collections/core": "^0.15.6",
     "@content-collections/next": "^0.2.13",
     "@fontsource-variable/baloo-2": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/literata": "^5.3.1",
     "@fontsource-variable/nunito": "^5.3.1",
-    "@fontsource/be-vietnam-pro": "^5.3.1",
     "@mdx-js/mdx": "^3.1.1",
     "@radix-ui/react-dialog": "^1.3.6",
     "@radix-ui/react-icons": "^1.3.2",
@@ -43,8 +42,6 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/fredoka": "^5.3.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/katex": "^0.16.8",
     "@types/node": "^24.19.5",
