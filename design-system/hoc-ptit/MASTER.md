@@ -1,4 +1,4 @@
-# Học PTIT — Design System v0.1 (bản chờ duyệt)
+# Học PTIT — Design System v0.2 (bản chờ duyệt)
 
 Đây là nguồn chuẩn duy nhất cho giao diện. Mỗi trang đọc file này trước. Nếu có `pages/<trang>.md` thì quy tắc trong đó được ưu tiên.
 Token nằm ở [`tokens.css`](tokens.css), bản xem trước tương tác ở [`preview.html`](preview.html).
@@ -18,6 +18,20 @@ Soạn bằng: `ui-ux-pro-max` (quy tắc UX, tiếp cận, biểu đồ, kiểm
 ### Vì sao không theo gợi ý tự động của ui-ux-pro-max
 
 Lệnh `--design-system` gợi ý Claymorphism, màu tím `#7C3AED` và font Baloo 2 / Comic Neue. Bộ này nhắm tới trẻ em, trong khi unslop xếp tông tím–xanh vào dấu hiệu AI-slop. Phần được giữ lại từ skill: quy tắc tương phản 4.5:1, focus nhìn thấy được, vùng chạm tối thiểu 44px, `prefers-reduced-motion`, không dùng emoji làm icon, biểu đồ có nhãn chữ thay vì chỉ dựa vào màu.
+
+### v0.2: phong cách Clay theo demo người dùng chọn
+
+Người dùng chọn phong cách của demo [uupm.cc/demo/educational-platform](https://www.uupm.cc/demo/educational-platform). Clay là lớp phủ lên token gốc, bật bằng `<html data-style="clay">`. Bản Tối giản v0.1 vẫn giữ để so sánh. Các phần chữ ký (ô tròn A/B/C/D), bố cục 4 khu vực và quy tắc tiếp cận không đổi.
+
+| | Demo | Học PTIT (Clay) |
+|---|---|---|
+| Khối | viền 3px `#2D3748`, bo 24px, bóng cứng `6px 6px 0` + bóng trong | giống demo. Nút, ô, tag dùng viền 2px và bóng `3px 3px 0`; bấm thì khối lún xuống |
+| Nền | kem đào, các mảng pastel | `#FFF8F1` và 5 pastel: đào, trời, tím nhạt, bạc hà, hồng. Chữ chính trên mọi pastel ≥ 12:1 |
+| Nút chính | xanh lá `#22C55E`, **chữ trắng 2.2:1** (trượt chuẩn) | xanh lá `#22C55E`, **chữ tối 7.2:1** |
+| Tiêu đề | Fredoka 700 | **Baloo 2** 700, vì Fredoka không có dấu tiếng Việt (xem mục 2) |
+| Nội dung | DM Sans; nút và menu dùng Nunito | **Nunito** cho toàn bộ, vì DM Sans không có dấu tiếng Việt |
+| Màu ý nghĩa | | đúng = bạc hà, sai/bẫy thi = hồng, mục đang chọn = trời, bước hiện tại = vàng nhạt, chương yếu = đỏ kèm chữ "cần ôn" |
+| Nền tối | không có | có: nền `#141821`, viền sáng `#8D99AE` để còn thấy khối, nút xanh lá chữ tối 10.2:1 |
 
 ## 1. Màu
 
@@ -42,6 +56,14 @@ Lệnh `--design-system` gợi ý Claymorphism, màu tím `#7C3AED` và font Bal
 - Thang chữ: 12 · 13 · 15 · 17 · 20 · 24 · 32 · 44. Chữ bài giảng 17px, cao dòng 1.7.
 - Phân cấp bằng cỡ chữ và màu, không bằng độ đậm. Không dùng 700–900. Viết hoa kiểu câu, không có nhãn VIẾT HOA giãn chữ.
 - Số thập phân dùng dấu phẩy kiểu Việt: `7,25 / 10`.
+
+### Font ở phong cách Clay (kiểm tra 22/12/2026)
+
+Đã cài và render thử bằng [`font-test.html`](font-test.html):
+
+- **Fredoka:** gói chỉ có `latin`, `latin-ext`, `hebrew`. Chữ "ỳ" rơi sang font khác nét mảnh, "Ô" hiện lệch dấu. Không dùng.
+- **DM Sans:** gói chỉ có `latin`, `latin-ext`. Chữ "ỉ", "ử" rơi font. Không dùng.
+- **Baloo 2** (thay Fredoka) và **Nunito** đều có bộ `vietnamese`, hiển thị đủ dấu. Cả hai đều tròn, đậm, cùng tinh thần với demo.
 
 ## 3. Khoảng cách, bo góc, chuyển động
 

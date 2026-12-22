@@ -110,3 +110,78 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur-mid: 0ms; --dur-slow: 0ms; }
 }
+
+/* ==========================================================================
+ * Phong cách CLAY (v0.2) — theo demo uupm.cc/demo/educational-platform
+ * Bật bằng <html data-style="clay">. Ghi đè lên token gốc ở trên.
+ * Đổi so với demo: Fredoka → Baloo 2 (Fredoka không có dấu tiếng Việt);
+ * nút xanh lá dùng chữ tối (demo chữ trắng chỉ đạt 2.2:1).
+ * ========================================================================== */
+[data-style="clay"] {
+  --font-ui: "Nunito Variable", "Nunito", system-ui, sans-serif;
+  --font-display: "Baloo 2 Variable", "Baloo 2", system-ui, sans-serif;
+  --weight-medium: 600;
+  --weight-strong: 700;
+
+  --bg: #FFF8F1;          /* kem đào */
+  --surface: #FFFFFF;
+  --raised: #F6EEE6;
+  --fg: #1A202C;          /* 15.5:1 */
+  --fg-2: #3B4556;        /*  9.2:1 */
+  --fg-3: #566173;        /*  6.0:1, ≥ 4.8:1 trên mọi pastel */
+  --line: #2D3748;        /* viền dày + bóng cứng */
+  --shadow-c: #2D3748;
+
+  /* pastel cho mảng nền (chữ --fg trên mọi pastel ≥ 12:1) */
+  --peach: #FDE7D6;
+  --sky: #CFE8F3;
+  --lavender: #E4DEFA;
+  --mint: #D3F4DE;
+  --pink: #FBD9D6;
+
+  --cta: #22C55E;         /* nút chính, chữ tối 7.2:1 */
+  --on-cta: #1A202C;
+  --ink: #1D4ED8;         /* link, mục đang chọn */
+  --ink-hover: #1E40AF;
+  --ink-soft: var(--sky);
+  --on-ink: #FFFFFF;
+  --pen-soft: var(--pink);
+  --ok-soft: var(--mint);
+  --flag-soft: #FCEFC7;
+  --pencil: #2D3748;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-xl: 28px;
+  --bw: 3px;              /* độ dày viền khung lớn */
+  --bw-sm: 2px;           /* viền nút, ô, tag */
+  --clay: 6px 6px 0 var(--shadow-c), inset 0 -4px 0 rgb(0 0 0 / 0.08);
+  --clay-sm: 3px 3px 0 var(--shadow-c);
+  --hairline: color-mix(in srgb, var(--line) 18%, transparent);
+  --hairline-strong: var(--line);
+  --focus-ring: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink);
+}
+
+[data-style="clay"][data-theme="dark"] {
+  --bg: #141821;
+  --surface: #1E2430;
+  --raised: #262D3B;
+  --fg: #F3F5F8;
+  --fg-2: #C9D0DB;
+  --fg-3: #A2ABB9;
+  --line: #8D99AE;        /* viền sáng để còn thấy khối */
+  --shadow-c: #05070A;
+  --peach: #3A2A20;
+  --sky: #1C3442;
+  --lavender: #2B2747;
+  --mint: #173A27;
+  --pink: #45211F;
+  --cta: #4ADE80;
+  --on-cta: #141821;      /* 10.2:1 */
+  --ink: #93B1FF;
+  --ink-hover: #B4C9FF;
+  --on-ink: #141821;
+  --flag-soft: #3A2E0C;
+  --pencil: #E6EAF0;
+}

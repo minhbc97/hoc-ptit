@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="light" data-style="clay">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Học PTIT — Design System v0.1</title>
+<title>Học PTIT — Design System v0.2</title>
 <!-- Chạy offline 100%: font và KaTeX lấy từ web/node_modules (cần chạy npm install trong web/ trước) -->
 <link rel="stylesheet" href="../../web/node_modules/@fontsource/be-vietnam-pro/400.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource/be-vietnam-pro/500.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource/be-vietnam-pro/600.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/literata/opsz.css">
 <link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/jetbrains-mono/index.css">
+<link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/baloo-2/wght.css">
+<link rel="stylesheet" href="../../web/node_modules/@fontsource-variable/nunito/wght.css">
 <link rel="stylesheet" href="../../web/node_modules/katex/dist/katex.min.css">
 <script defer src="../../web/node_modules/katex/dist/katex.min.js"></script>
 <script defer src="../../web/node_modules/katex/dist/contrib/auto-render.min.js"></script>
@@ -303,6 +305,123 @@
   table.plain th { font-weight: var(--weight-regular); color: var(--fg-3); font-size: var(--text-xs); background: var(--raised); }
   table.plain tr:last-child td { border-bottom: 0; }
 
+
+  /* ================= PHONG CÁCH CLAY (data-style="clay") ================= */
+  [data-style="clay"] h1, [data-style="clay"] h2, [data-style="clay"] h3,
+  [data-style="clay"] .spec-head h2, [data-style="clay"] .lecture h3.title { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+  [data-style="clay"] .spec-head h2 { font-size: 2.25rem; }
+  [data-style="clay"] .brand b { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+  [data-style="clay"] .brand-mark { display: inline-flex; }
+  [data-style="clay"] .topbar { border-bottom: var(--bw) solid var(--line); }
+  [data-style="clay"] .docnav { border-right: var(--bw-sm) solid var(--hairline); }
+  [data-style="clay"] .docnav a:hover { background: var(--peach); }
+
+  [data-style="clay"] :is(.card, .frame, .swatch, .example, .plot, .direction, table.plain, .flash .face) {
+    border: var(--bw) solid var(--line); border-radius: var(--r-lg); box-shadow: var(--clay);
+  }
+  [data-style="clay"] .frame { border-radius: var(--r-xl); }
+  [data-style="clay"] .direction > div:nth-child(odd) { background: var(--peach); color: var(--fg-2); font-weight: 600; }
+  [data-style="clay"] .direction > div { border-bottom: var(--bw-sm) solid var(--line); }
+  [data-style="clay"] .swatch .chip { border-bottom: var(--bw-sm) solid var(--line); }
+
+  [data-style="clay"] .btn { border: var(--bw-sm) solid var(--line); box-shadow: var(--clay-sm); border-radius: var(--r-md); font-weight: 700;
+    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+  [data-style="clay"] .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow-c); }
+  [data-style="clay"] .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--shadow-c); }
+  [data-style="clay"] .btn-primary { background: var(--cta); color: var(--on-cta); }
+  [data-style="clay"] .btn-primary:hover { background: var(--cta); }
+  [data-style="clay"] .btn-secondary { background: var(--sky); color: var(--fg); }
+  [data-style="clay"] .btn-ghost { border-color: transparent; box-shadow: none; }
+  [data-style="clay"] .btn-ghost:hover { background: var(--peach); border-color: var(--line); box-shadow: var(--clay-sm); }
+  [data-style="clay"] .btn[disabled] { box-shadow: none; transform: none; }
+  [data-style="clay"] .btn-primary .kbd { border-color: var(--on-cta); color: var(--on-cta); }
+  [data-style="clay"] .kbd { border: var(--bw-sm) solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--surface); color: var(--fg); font-weight: 600; }
+  [data-style="clay"] .tag { height: 26px; padding: 0 10px; border-radius: 999px; border: var(--bw-sm) solid var(--line); background: var(--lavender); color: var(--fg); font-weight: 700; }
+  [data-style="clay"] .tag.local { background: var(--surface); border-style: dashed; color: var(--fg-2); }
+  [data-style="clay"] .input { border: var(--bw-sm) solid var(--line); border-radius: var(--r-md); box-shadow: inset 0 3px 0 rgb(0 0 0 / .06); }
+  [data-style="clay"] .bar { height: 10px; border-radius: 999px; border: var(--bw-sm) solid var(--line); background: var(--surface); }
+  [data-style="clay"] .bar > i, [data-style="clay"] .bar.ink > i { background: var(--cta); border-radius: 999px; }
+  [data-style="clay"] .dot { width: 12px; height: 12px; border: var(--bw-sm) solid var(--line); }
+  [data-style="clay"] .dot.done { background: var(--cta); }
+  [data-style="clay"] .dot.now { background: #FBBF24; }
+  [data-style="clay"] .dot.next { background: var(--surface); }
+
+  [data-style="clay"] .bubble { border: var(--bw-sm) solid var(--line); font-weight: 700; box-shadow: 2px 2px 0 var(--shadow-c); }
+  [data-style="clay"] .bubble.correct { background: var(--mint); color: var(--fg); border-color: var(--line); }
+  [data-style="clay"] .bubble.wrong { background: var(--pink); color: var(--fg); border-color: var(--line); }
+  [data-style="clay"] :is(.option, .tile) { border: var(--bw-sm) solid var(--line); border-radius: var(--r-md); box-shadow: var(--clay-sm); font-weight: 600;
+    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+  [data-style="clay"] :is(.option, .tile):hover { background: var(--peach); transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--shadow-c); }
+  [data-style="clay"] :is(.option, .tile):active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--shadow-c); }
+  [data-style="clay"] .option.is-correct, [data-style="clay"] .tile.done { background: var(--mint); border-color: var(--line); }
+  [data-style="clay"] .option.is-wrong, [data-style="clay"] .tile.miss { background: var(--pink); border-color: var(--line); }
+  [data-style="clay"] .tile.pick { background: var(--sky); border-color: var(--line); }
+  [data-style="clay"] .tile.done { opacity: .7; box-shadow: none; transform: translate(3px,3px); }
+
+  [data-style="clay"] .frame-bar { background: var(--peach); border-bottom: var(--bw) solid var(--line); height: 56px; }
+  [data-style="clay"] .app-side { border-right: var(--bw-sm) solid var(--line); background: var(--surface); }
+  [data-style="clay"] .navrow { border-radius: var(--r-md); font-weight: 600; }
+  [data-style="clay"] .navrow:hover { background: var(--peach); }
+  [data-style="clay"] .navrow.active { background: var(--sky); border: var(--bw-sm) solid var(--line); box-shadow: var(--clay-sm); }
+  [data-style="clay"] .navrow .tick { color: var(--fg); }
+  [data-style="clay"] .navrow .tick::before { content: ""; }
+  [data-style="clay"] .tabs { border: var(--bw-sm) solid var(--line); background: var(--peach); border-radius: var(--r-md); padding: 4px; }
+  [data-style="clay"] .tabs button { font-weight: 700; color: var(--fg-2); border-radius: 10px; }
+  [data-style="clay"] .tabs button[aria-selected="true"] { background: var(--surface); border: var(--bw-sm) solid var(--line); box-shadow: 2px 2px 0 var(--shadow-c); color: var(--fg); }
+  [data-style="clay"] table.subjects td { height: 60px; font-weight: 600; }
+  [data-style="clay"] table.subjects tbody tr:hover { background: var(--peach); }
+  [data-style="clay"] table.subjects tbody tr.sel { background: var(--sky); box-shadow: inset 4px 0 0 var(--line); }
+  [data-style="clay"] .subj-ic { display: inline-flex; }
+  [data-style="clay"] table.subjects th, [data-style="clay"] table.subjects td { padding: 0 var(--sp-2); }
+  [data-style="clay"] table.subjects .prog .bar { width: 52px; }
+  [data-style="clay"] table.subjects .row { gap: var(--sp-2) !important; }
+  [data-style="clay"] .file:hover { background: var(--peach); }
+
+  [data-style="clay"] .box { border: var(--bw) solid var(--line); border-radius: var(--r-lg); box-shadow: var(--clay-sm); }
+  [data-style="clay"] .box.def { background: var(--surface); box-shadow: var(--clay-sm); border-radius: var(--r-lg); }
+  [data-style="clay"] .box.formula { background: var(--peach); border: var(--bw) solid var(--line); }
+  [data-style="clay"] .box.teacher { background: var(--sky); }
+  [data-style="clay"] .box.teacher .box-label, [data-style="clay"] .box.trap .box-label, [data-style="clay"] .box .box-label { color: var(--fg); font-weight: 800; font-family: var(--font-display); font-size: 1rem; }
+  [data-style="clay"] .box.trap { background: var(--pink); box-shadow: var(--clay-sm); border-radius: var(--r-lg); }
+  [data-style="clay"] .example-head { background: var(--lavender); border-bottom: var(--bw-sm) solid var(--line); }
+  [data-style="clay"] .example-head b { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; }
+  [data-style="clay"] .step-ctrl { border-top: var(--bw-sm) solid var(--line); }
+  [data-style="clay"] .steps li::before { border: var(--bw-sm) solid var(--line); font-weight: 700; color: var(--fg); }
+  [data-style="clay"] .steps li.current::before { background: #FDE68A; border-color: var(--line); color: var(--fg); }
+  [data-style="clay"] .steps li.final::before { background: var(--mint); border-color: var(--line); color: var(--fg); }
+  [data-style="clay"] .steps li::after { width: 2px; background: var(--line); opacity: .35; }
+  [data-style="clay"] .steps li .final-tag { color: var(--fg); background: var(--mint); border: var(--bw-sm) solid var(--line); border-radius: 999px; padding: 0 8px; font-weight: 800; }
+  [data-style="clay"] .solution { background: var(--lavender); border: var(--bw-sm) solid var(--line); border-radius: var(--r-md); }
+
+  [data-style="clay"] .flash .face.back { background-color: var(--peach); }
+  [data-style="clay"] .speed-timer { height: 14px; border: var(--bw-sm) solid var(--line); border-radius: 999px; background: var(--surface); }
+  [data-style="clay"] .speed-timer i { background: var(--cta); }
+  [data-style="clay"] .speed-timer.low i { background: #F87171; }
+  [data-style="clay"] .stat .v { font-family: var(--font-display); font-weight: 800; font-size: 2rem; }
+  [data-style="clay"] .days i { border: var(--bw-sm) solid var(--line); border-radius: 6px; background: var(--surface); }
+  [data-style="clay"] .days i.on { background: var(--mint); }
+  [data-style="clay"] .days i.today { background: var(--cta); }
+
+  [data-style="clay"] .exam-head { background: var(--lavender); border-bottom: var(--bw) solid var(--line); }
+  [data-style="clay"] .clock { font-weight: 700; background: var(--surface); border: var(--bw-sm) solid var(--line); border-radius: var(--r-md); padding: 6px 10px; box-shadow: var(--clay-sm); }
+  [data-style="clay"] .navgrid button { border: var(--bw-sm) solid var(--line); border-radius: 10px; font-weight: 700; color: var(--fg); }
+  [data-style="clay"] .navgrid button.ans { background: var(--sky); color: var(--fg); border-color: var(--line); }
+  [data-style="clay"] .navgrid button.cur { box-shadow: 3px 3px 0 var(--shadow-c); background: #FDE68A; }
+  [data-style="clay"] .chapbar .track { height: 16px; border: var(--bw-sm) solid var(--line); background: var(--surface); }
+  [data-style="clay"] .chapbar .track i { background: var(--sky); border-right: var(--bw-sm) solid var(--line); border-radius: 0; }
+  [data-style="clay"] .chapbar.weak .track i { background: #F87171; }
+  [data-style="clay"] .chapbar .name { font-weight: 600; }
+  [data-style="clay"] .chapbar.weak .name { color: var(--fg); }
+  [data-style="clay"] .chapbar.weak .name::after { content: " · cần ôn"; color: var(--pen); font-weight: 800; }
+  [data-style="clay"] .score { font-family: var(--font-display); font-weight: 800; }
+  [data-style="clay"] table.plain th { background: var(--peach); font-weight: 700; color: var(--fg-2); border-bottom: var(--bw-sm) solid var(--line); }
+
+  /* phần tử chỉ hiện ở Clay */
+  .brand-mark, .subj-ic { display: none; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; border: var(--bw-sm) solid var(--line); background: var(--pink); align-items: center; justify-content: center; box-shadow: 2px 2px 0 var(--shadow-c); align-self: center; }
+  .subj-ic { width: 32px; height: 32px; border-radius: 10px; border: var(--bw-sm) solid var(--line); align-items: center; justify-content: center; flex: none; color: var(--fg); }
+  .subj-ic svg { width: 15px; height: 15px; }
+
   @media (max-width: 1100px) {
     .shell { grid-template-columns: 1fr; }
     .docnav { display: none; }
@@ -318,9 +437,14 @@
   .step-ctrl { flex-wrap: wrap; }
   @media (max-width: 640px) {
     .brand span, #themeLabel, #fontSize { display: none; }
+    .brand .brand-mark { display: none !important; }
+    .tools { gap: 6px; }
+    #styleTabs button { padding: 0 8px; }
     .topbar { padding: 0 var(--sp-4); }
     .example-head .src { margin-left: 0; width: 100%; }
-    .g2, .g3, .g4 { grid-template-columns: 1fr; }
+    .g2, .g3, .g4, .grid.m1 { grid-template-columns: minmax(0, 1fr) !important; }
+    .rate { grid-template-columns: minmax(0, 1fr); }
+    .rate .btn { justify-content: space-between; }
     .direction { grid-template-columns: 1fr; }
     .chapbar { grid-template-columns: 1fr 4.5rem; }
     .chapbar .track { grid-column: 1 / -1; grid-row: 2; }
@@ -330,8 +454,9 @@
 <body>
 
 <header class="topbar">
-  <div class="brand"><b>Học PTIT</b><span>Design System v0.1 · bản chờ duyệt</span></div>
+  <div class="brand"><span class="brand-mark" data-icon="reader"></span><b>Học PTIT</b><span>Design System v0.2 · bản chờ duyệt</span></div>
   <div class="tools">
+    <div class="tabs" role="tablist" aria-label="Phong cách" id="styleTabs"><button aria-selected="true" data-s="clay">Clay</button><button aria-selected="false" data-s="minimal">Tối giản</button></div>
     <button class="btn btn-secondary btn-sm" id="fontDown" aria-label="Giảm cỡ chữ">A−</button>
     <span class="mono muted" id="fontSize" style="font-size:var(--text-xs);width:36px;text-align:center">100%</span>
     <button class="btn btn-secondary btn-sm" id="fontUp" aria-label="Tăng cỡ chữ">A+</button>
@@ -601,7 +726,7 @@
       <h2>Mini-games</h2>
       <p>Ba trò dùng chung ngân hàng câu hỏi và thẻ ghi nhớ của bài giảng. Phần vui nằm ở nhịp chơi, phím tắt và điểm chuỗi, không nằm ở hiệu ứng lòe loẹt. Cả ba ô dưới đây đều chơi được.</p>
     </div>
-    <div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+    <div class="grid m1" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:var(--sp-3)"><h3 style="margin:0">Flashcard</h3><span class="mono muted" style="font-size:var(--text-xs)">Thẻ 3/18 · ôn lại hôm nay 7</span></div>
         <div class="flash-wrap">
@@ -699,7 +824,7 @@
     </div>
 
     <div class="card" style="margin-top:var(--sp-4)">
-      <div class="grid" style="grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--sp-8);align-items:start">
+      <div class="grid m1" style="grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--sp-8);align-items:start">
         <div class="stack" style="gap:var(--sp-4)">
           <div class="label" style="margin:0">Kết quả thi thử · 22/12</div>
           <div class="score">7,25 <small>/ 10</small></div>
@@ -786,6 +911,12 @@ const setFs = v => { fs = Math.min(125, Math.max(87.5, v)); root.style.fontSize 
 document.getElementById('fontUp').onclick = () => setFs(fs + 6.25);
 document.getElementById('fontDown').onclick = () => setFs(fs - 6.25);
 
+document.querySelectorAll('#styleTabs button').forEach(b => b.onclick = () => {
+  root.dataset.style = b.dataset.s;
+  document.querySelectorAll('#styleTabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  paintSwatches(); drawPlot();
+});
+
 /* ---------- Swatch + tương phản đo trực tiếp ---------- */
 const SW = [
   ['--bg','Nền trang'],['--surface','Mặt thẻ'],['--raised','Mặt nổi, hàng chọn'],['--fg','Chữ chính'],
@@ -797,10 +928,13 @@ const lum = h => { const c = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255).m
 const ratio = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
 function paintSwatches() {
   const cs = getComputedStyle(root), bg = hex(cs.getPropertyValue('--bg')), fg = hex(cs.getPropertyValue('--fg'));
-  document.getElementById('swatches').innerHTML = SW.map(([v,name]) => {
-    const h = hex(cs.getPropertyValue(v)); const isSurface = ['--bg','--surface','--raised','--ink-soft'].includes(v);
-    const r = isSurface ? ratio(fg, h) : ratio(h, bg); const cls = r >= 7 ? 'aaa' : r >= 4.5 ? 'aa' : 'fail';
-    const txt = isSurface ? `chữ chính trên nền này ${r.toFixed(1)}:1` : `trên nền trang ${r.toFixed(1)}:1`;
+  const clay = root.dataset.style === 'clay';
+  const list = clay ? [...SW.filter(([v]) => v !== '--ink-soft'), ['--cta','Nút chính (chữ tối)'], ['--line','Viền và bóng cứng'], ['--peach','Pastel đào'], ['--sky','Pastel trời'], ['--lavender','Pastel tím nhạt'], ['--mint','Pastel bạc hà'], ['--pink','Pastel hồng']] : SW;
+  const SURF = ['--bg','--surface','--raised','--ink-soft','--peach','--sky','--lavender','--mint','--pink'];
+  document.getElementById('swatches').innerHTML = list.map(([v,name]) => {
+    const h = hex(cs.getPropertyValue(v)); const isSurface = SURF.includes(v);
+    const r = v === '--cta' ? ratio(hex(cs.getPropertyValue('--on-cta')), h) : isSurface ? ratio(fg, h) : ratio(h, bg); const cls = r >= 7 ? 'aaa' : r >= 4.5 ? 'aa' : 'fail';
+    const txt = v === '--cta' ? `chữ trên nút ${r.toFixed(1)}:1` : isSurface ? `chữ chính trên nền này ${r.toFixed(1)}:1` : `trên nền trang ${r.toFixed(1)}:1`;
     const chipText = isSurface ? `color:${fg}` : `color:${lum(h) > .3 ? '#121417' : '#FFFFFF'}`;
     return `<div class="swatch"><div class="chip" style="background:${h};${chipText}">Aa</div><div class="meta"><b>${name}</b><span class="mono">${v} · ${h}</span><span class="cr ${cls}">${txt}</span></div></div>`;
   }).join('');
@@ -836,7 +970,7 @@ function renderSubjects() {
     const prog = !s.ch ? `<span class="muted" style="font-size:var(--text-sm)">Đã thi xong</span>`
       : t ? `<div class="prog"><div class="bar ink"><i style="width:${d/t*100}%"></i></div><span class="mono muted" style="font-size:var(--text-xs)">${d}/${t} chương</span></div>`
       : `<span class="muted" style="font-size:var(--text-sm)">Chưa soạn</span>`;
-    return `<tr class="${s.sel?'sel':''}" data-i="${i}" tabindex="0"><td><span class="row" style="gap:var(--sp-3)"><span class="dot ${s.st}" title="${stLabel[s.st]}"></span>${s.name}</span></td><td>${prog}</td><td class="num">${s.docs}</td><td class="num">${s.ref || '—'}</td></tr>`;
+    return `<tr class="${s.sel?'sel':''}" data-i="${i}" tabindex="0"><td><span class="row" style="gap:var(--sp-3)"><span class="subj-ic" style="background:var(--${['peach','sky','lavender','mint','pink'][i%5]})">${svg(s.ic||'reader')}</span><span class="dot ${s.st}" title="${stLabel[s.st]}"></span>${s.name}</span></td><td>${prog}</td><td class="num">${s.docs}</td><td class="num">${s.ref || '—'}</td></tr>`;
   }).join('');
   document.querySelectorAll('#subjectRows tr').forEach(tr => tr.onclick = tr.onkeydown = e => {
     if (e.type === 'keydown' && e.key !== 'Enter') return;
