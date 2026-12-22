@@ -1,0 +1,112 @@
+/*
+ * Học PTIT — Design tokens v0.1 (bản chờ duyệt)
+ * Nguồn: ui-ux-pro-max (quy tắc UX/a11y) + unslop (tokens, chống AI-slop)
+ * Toàn bộ kích thước chữ dùng rem để nút A−/A+ phóng to cả trang.
+ */
+
+:root {
+  /* ---------- Chữ ---------- */
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Literata Variable", "Literata", "Times New Roman", serif; /* chỉ tiêu đề lớn */
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  /* Font tự host qua @fontsource (có subset vietnamese) → build và chạy offline */
+
+  --text-xs: 0.75rem;     /* 12 — meta, nhãn nhỏ (mono) */
+  --text-sm: 0.8125rem;   /* 13 — chú thích */
+  --text-ui: 0.9375rem;   /* 15 — nút, menu, bảng */
+  --text-body: 1.0625rem; /* 17 — chữ bài giảng */
+  --text-lg: 1.25rem;     /* 20 — tiêu đề khung */
+  --text-xl: 1.5rem;      /* 24 — tiêu đề mục */
+  --text-2xl: 2rem;       /* 32 — tiêu đề trang */
+  --text-3xl: 2.75rem;    /* 44 — tiêu đề chương (Literata) */
+
+  --lh-body: 1.7;   /* dấu tiếng Việt chồng nhiều tầng cần dòng thoáng */
+  --lh-ui: 1.45;
+  --lh-tight: 1.2;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600; /* hiếm khi dùng */
+
+  /* ---------- Khoảng cách (lưới 4px) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+
+  /* ---------- Bo góc ---------- */
+  --r-xs: 4px;   /* keycap, tag */
+  --r-sm: 6px;   /* nút nhỏ */
+  --r-md: 10px;  /* nút, ô nhập, hàng */
+  --r-lg: 14px;  /* thẻ */
+  --r-xl: 18px;  /* panel */
+
+  /* ---------- Chuyển động ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;  /* hover, nhấn */
+  --dur-mid: 200ms;   /* menu, lật thẻ ngắn */
+  --dur-slow: 360ms;  /* hiện bước giải, vào trang */
+
+  /* ---------- Bố cục ---------- */
+  --sidebar-w: 272px;
+  --topbar-h: 56px;
+  --reading-w: 46rem; /* ~72 ký tự mỗi dòng */
+  --page-max: 1440px;
+
+  /* ---------- Màu: nền sáng ---------- */
+  --bg: #F5F5F1;          /* giấy, gần như trung tính */
+  --surface: #FFFFFF;
+  --raised: #ECECE6;
+  --fg: #121417;          /* 16.9:1 trên nền */
+  --fg-2: #3D434C;        /*  9.1:1 */
+  --fg-3: #5A616C;        /*  5.7:1 — chỉ dùng cho meta */
+  --ink: #1F44B8;         /* mực bút bi xanh — màu nhấn duy nhất, 7.5:1 */
+  --ink-hover: #18379A;
+  --ink-soft: #E6ECFB;
+  --on-ink: #FFFFFF;      /* 8.2:1 */
+  --pen: #B42318;         /* bút đỏ của thầy — sai, bẫy thi, 6.0:1 */
+  --pen-soft: #FBE9E7;
+  --ok: #146C3A;          /* đúng, đã xong, 5.9:1 */
+  --ok-soft: #E3F3E8;
+  --flag: #8A5300;        /* đánh dấu xem lại, 5.8:1 */
+  --flag-soft: #FBF0DA;
+  --pencil: #121417;      /* ô trắc nghiệm đã tô */
+
+  --hairline: color-mix(in srgb, var(--fg) 12%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--fg) 26%, transparent);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.08);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+
+  color-scheme: light;
+}
+
+/* ---------- Màu: nền tối ---------- */
+[data-theme="dark"] {
+  --bg: #0D0F12;
+  --surface: #14171C;
+  --raised: #1C2027;
+  --fg: #F1F2F4;          /* 17.1:1 */
+  --fg-2: #C3C8D1;        /* 11.4:1 */
+  --fg-3: #9AA1AD;        /*  7.4:1 */
+  --ink: #93B1FF;         /*  9.1:1 */
+  --ink-hover: #B4C9FF;
+  --ink-soft: #18243F;
+  --on-ink: #0D0F12;      /* nút mực dùng chữ tối, 9.1:1 */
+  --pen: #FF8F84;
+  --pen-soft: #3A1714;
+  --ok: #6FD39A;
+  --ok-soft: #102A1C;
+  --flag: #F2B84B;
+  --flag-soft: #33250A;
+  --pencil: #F1F2F4;
+
+  --hairline: color-mix(in srgb, var(--fg) 12%, transparent);
+  --hairline-strong: color-mix(in srgb, var(--fg) 28%, transparent);
+  --shadow-sm: none;
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-mid: 0ms; --dur-slow: 0ms; }
+}

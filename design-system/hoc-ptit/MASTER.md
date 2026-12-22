@@ -1,0 +1,102 @@
+# Học PTIT — Design System v0.1 (bản chờ duyệt)
+
+Đây là nguồn chuẩn duy nhất cho giao diện. Mỗi trang đọc file này trước. Nếu có `pages/<trang>.md` thì quy tắc trong đó được ưu tiên.
+Token nằm ở [`tokens.css`](tokens.css), bản xem trước tương tác ở [`preview.html`](preview.html).
+
+Soạn bằng: `ui-ux-pro-max` (quy tắc UX, tiếp cận, biểu đồ, kiểm tra font tiếng Việt) và `unslop` (hướng thiết kế, token, danh sách dấu hiệu AI-slop). Câu chữ được rà theo tinh thần `humanizer`.
+
+## 0. Hướng thiết kế
+
+| | |
+|---|---|
+| **Sản phẩm** | Trang học riêng của một người đi làm, tự học hệ từ xa CNTT PTIT: đọc bài giảng theo slide, giải đề mẫu từng bước, ôn nhanh bằng mini-game, thi thử 40 câu trong 80 phút |
+| **Tính cách** | chính xác, điềm tĩnh, có chút tinh nghịch ở phần trò chơi |
+| **Thế giới** | vở ô li, bút bi xanh của học trò, bút đỏ chấm bài của thầy, phiếu tô trắc nghiệm trong phòng thi |
+| **Điểm nhấn** | (1) chính công thức và đồ thị tương tác trong bài giảng; (2) phiếu trả lời 40 ô và biểu đồ điểm yếu theo chương sau khi thi thử |
+| **Chữ ký** | ô tròn trắc nghiệm A/B/C/D, tô kín như bút chì khi chọn. Dùng thống nhất cho mọi câu hỏi: quiz, ôn chương, thi thử, mini-game |
+
+### Vì sao không theo gợi ý tự động của ui-ux-pro-max
+
+Lệnh `--design-system` gợi ý Claymorphism, màu tím `#7C3AED` và font Baloo 2 / Comic Neue. Bộ này nhắm tới trẻ em, trong khi unslop xếp tông tím–xanh vào dấu hiệu AI-slop. Phần được giữ lại từ skill: quy tắc tương phản 4.5:1, focus nhìn thấy được, vùng chạm tối thiểu 44px, `prefers-reduced-motion`, không dùng emoji làm icon, biểu đồ có nhãn chữ thay vì chỉ dựa vào màu.
+
+## 1. Màu
+
+- Mặt nền, thẻ, viền, chữ đều trung tính. Màu đến từ nội dung.
+- **Mực xanh** (`--ink`) là màu nhấn duy nhất: nút chính, mục đang chọn, bước giải hiện tại, link, vòng focus.
+- **Bút đỏ** (`--pen`) chỉ mang nghĩa: sai, bẫy thi, chương yếu nhất.
+- **Xanh lá** (`--ok`) chỉ mang nghĩa: đúng, đã xong.
+- **Vàng đất** (`--flag`) chỉ mang nghĩa: câu đánh dấu xem lại.
+- Chữ thân bài đạt AAA (≥ 7:1) ở cả hai nền. Màu nhấn và màu trạng thái đạt AA (≥ 4.5:1) trên mọi mặt nền.
+- Không gradient đổi sắc, không chữ gradient, không glow, không bóng có màu.
+
+## 2. Chữ
+
+| Vai trò | Font | Ghi chú |
+|---|---|---|
+| Giao diện + bài giảng | **Be Vietnam Pro** 400/500/600 | Thiết kế cho tiếng Việt, dấu chồng không dính dòng |
+| Tiêu đề chương, trang lớn | **Literata** 400/500 | Chỉ dùng ở cỡ ≥ 32px, hợp với font KaTeX |
+| Số liệu, đồng hồ, code, keycap | **JetBrains Mono** 400/500 | Số `tabular-nums` |
+
+- Cả 3 font đều có subset `vietnamese`, đã đối chiếu trong `google-fonts.csv` của ui-ux-pro-max.
+- Font tự host qua `@fontsource/be-vietnam-pro`, `@fontsource-variable/literata`, `@fontsource-variable/jetbrains-mono` (đã cài trong `web/`). Không dùng `next/font/google` vì cách đó cần mạng lúc build.
+- Thang chữ: 12 · 13 · 15 · 17 · 20 · 24 · 32 · 44. Chữ bài giảng 17px, cao dòng 1.7.
+- Phân cấp bằng cỡ chữ và màu, không bằng độ đậm. Không dùng 700–900. Viết hoa kiểu câu, không có nhãn VIẾT HOA giãn chữ.
+- Số thập phân dùng dấu phẩy kiểu Việt: `7,25 / 10`.
+
+## 3. Khoảng cách, bo góc, chuyển động
+
+- Lưới 4px: 4 8 12 16 20 24 32 40 48 64.
+- Bo góc: keycap 4 · nút 10 · thẻ 14 · panel 18. Bo trong = bo ngoài − padding.
+- Một đường cong `cubic-bezier(0.22, 1, 0.36, 1)`. Thời lượng 150 / 200 / 360ms. Chỉ animate `transform`, `opacity`, `color`, `background`, `border`.
+- Không lặp vô cớ, không nảy, không `hover:scale`. Tắt toàn bộ khi người dùng bật `prefers-reduced-motion`.
+
+## 4. Thành phần chung
+
+- **Nút:** chính (nền mực), phụ (nền raised + viền mảnh), chữ (ghost). Cao 40, cỡ lớn 44.
+- **Keycap:** phím tắt hiển thị dạng `Space`, `←`, `→`, `1`–`4`, `/`.
+- **Ô trắc nghiệm (chữ ký):** tròn 32px, viền `--fg-2`. Khi tô thì nền `--pencil`, chữ đảo màu. Khi chấm: đúng có viền xanh + dấu ✓ vẽ bằng SVG, sai có gạch đỏ.
+- **Chấm trạng thái môn:** đã xong (xanh lá, đặc), đang học (mực, đặc), sắp học (rỗng).
+- **Icon:** lucide, 18px, nét 1.5, lấy màu của vai trò chữ.
+
+## 5. Bốn khu vực
+
+### 5.1 Thư viện tài liệu
+- Năm → Kỳ dạng tab. Mỗi môn là một hàng (không phải lưới thẻ giống nhau): chấm trạng thái, tên môn, tiến độ chương (thanh mảnh + số), số tài liệu.
+- Trang môn: tài liệu gom theo loại (Slide giảng viên, Giáo trình, Đề thi, Tham khảo). Tên file dùng mono. Nhãn "Chỉ trên máy" cho file chưa đưa lên web.
+- Tìm kiếm: phím `/`, gõ không dấu vẫn ra kết quả.
+
+### 5.2 Bài giảng tương tác
+- Bố cục: sidebar mục lục chia Phần I / Phần II + cột đọc 46rem.
+- Thanh trên: tiến độ, A−/A+, sáng/tối. Phím tắt `←` `→` `Space`.
+- Khung nội dung: **Định nghĩa/Định lý** (viền trái đậm), **Công thức cần nhớ** (khung viền rõ), **Lời thầy** (nền mực nhạt), **Bẫy thi** (bút đỏ), **Ví dụ** (mỗi ví dụ một khung, có nguồn "Slide tr. 41").
+- Bước giải: dải số thứ tự bên trái, nút "Bước tiếp" + `Space`, "Hiện hết", "Ẩn lại". Bước cuối gắn nhãn "Kết luận".
+- Đồ thị: SVG/Mafs, có tham số kéo được (ví dụ dải ε quanh giới hạn).
+- Trên điện thoại: khung "Công thức cần nhớ" xếp mỗi công thức một dòng; công thức quá dài thì cuộn ngang trong khung, không làm tràn trang.
+- Nguồn ghi trong khung (định nghĩa, ví dụ, số trang) phải lấy đúng theo slide, không ghi số trang ước chừng.
+
+### 5.3 Mini-games
+- **Flashcard:** thẻ tỉ lệ 3:2, `Space` để lật, chấm 3 mức `1` Chưa nhớ / `2` Hơi nhớ / `3` Nhớ chắc (lịch ôn tính bằng FSRS).
+- **Ghép cặp:** hai cột, chọn trái rồi phải. Cặp đúng mờ đi, cặp sai viền đỏ 300ms.
+- **Thử thách tốc độ:** thanh thời gian 60 giây co dần, chuỗi đúng liên tiếp hiển thị `×3`.
+- **Điểm & chuỗi ngày:** điểm mono, chuỗi ngày là hàng 14 ô vuông (đã học / chưa học). Không dùng emoji lửa.
+
+### 5.4 Ôn thi & Thi thử
+- **Ôn theo chương:** trả lời xong hiện ngay lời giải từng bước. Câu sai tự vào "Sổ câu sai".
+- **Thi thử:** đúng chuẩn PTIT, 40 câu trong 80 phút, đề lấy ngẫu nhiên theo ma trận chương. Đồng hồ mono, bảng 40 ô điều hướng (đã làm / đánh dấu / đang xem / chưa làm), nộp bài có bước xác nhận.
+- **Kết quả:** điểm `7,25 / 10`, số câu đúng, thời gian. Biểu đồ thanh ngang theo chương, xếp từ yếu đến mạnh. Chỉ chương yếu nhất mang màu bút đỏ, còn lại trung tính, mỗi thanh có nhãn số.
+
+## 6. Câu chữ
+- Không chào kiểu "Chào mừng trở lại 👋", không dấu chấm than, không từ cường điệu.
+- Nút và nhãn ngắn, không có dấu chấm cuối: "Bước tiếp", "Nộp bài", "Tìm".
+- Thay đổi luôn nói so với cái gì: "+0,75 so với lần thi trước".
+
+## 7. Kiểm tra trước khi giao
+- [ ] Chữ thân bài ≥ 7:1, màu trạng thái ≥ 4.5:1 ở cả hai nền
+- [ ] Focus ring thấy rõ trên mọi điều khiển; vùng chạm ≥ 44px trên mobile
+- [ ] Không emoji, không gradient đổi sắc, không glow, không chữ đậm 700+
+- [ ] Mỗi ví dụ là một khung riêng; công thức đều là KaTeX
+- [ ] `prefers-reduced-motion` tắt chuyển động
+- [ ] Phép thử template: đổi tên sản phẩm mà giao diện vẫn hợp thì phải chỉnh tiếp
+
+---
+Một phần quy tắc phỏng theo unslop của Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
