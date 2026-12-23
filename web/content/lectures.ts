@@ -14,9 +14,12 @@ import { vl1 } from "./vat-ly-1/chuong-1";
 import { vl2 } from "./vat-ly-1/chuong-2";
 import { vl3 } from "./vat-ly-1/chuong-3";
 import { vl4 } from "./vat-ly-1/chuong-4";
+import { vl7 } from "./vat-ly-1/chuong-7";
+import { vl8 } from "./vat-ly-1/chuong-8";
+import { vl9 } from "./vat-ly-1/chuong-9";
 
 /** Các chương đã có bài giảng trên web. Thêm chương mới vào đây khi soạn xong. */
-const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5, ds1, ds2, ds3, ds4, ds5, ds6, vl1, vl2, vl3, vl4];
+const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5, ds1, ds2, ds3, ds4, ds5, ds6, vl1, vl2, vl3, vl4, vl7, vl8, vl9];
 
 export const LECTURES: Record<string, string[]> = CHAPTERS.reduce<Record<string, string[]>>((acc, c) => {
   (acc[c.subject] ??= []).push(c.slug);
