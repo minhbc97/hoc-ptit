@@ -4,14 +4,14 @@ import { q } from "@/components/lecture/q";
 import { Quiz } from "@/components/lecture/quiz";
 import type { LectureChapter } from "../types";
 
-/** Chương IV theo slide giảng viên `Chuong 4.pdf` (147 trang). Phần II dùng đề mẫu cuối kỳ mã 102. */
+/** Chương IV theo slide giảng viên `Chuong 4.pdf` (146 trang), đối chiếu từng trang. Phần II dùng đề mẫu cuối kỳ mã 102. */
 const SRC = "Chuong 4.pdf";
 
 export const chuong4: LectureChapter = {
   subject: "giai-tich-1",
   slug: "chuong-4",
   number: 4,
-  title: "Phép tính tích phân hàm một biến",
+  title: "Phép tính tích phân",
   sections: [
     {
       id: "nguyen-ham",
@@ -39,17 +39,20 @@ export const chuong4: LectureChapter = {
           </Box>
           <Example
             title="Tích phân từng phần"
-            source={`${SRC} · tr. 11–12 (dạng bài)`}
-            problem={<T>{String.raw`Tính $\int x\ln x\,dx$.`}</T>}
+            source={`${SRC} · tr. 11 (Ví dụ 4.6)`}
+            problem={<T>{String.raw`Tính $F(x) = \int x\arctan x\,dx$.`}</T>}
             steps={[
               <Step key="1" title="Chọn $u$, $dv$">
-                <T>{String.raw`$u = \ln x \Rightarrow du = \frac{dx}{x}$; $dv = x\,dx \Rightarrow v = \frac{x^2}{2}$.`}</T>
+                <T>{String.raw`$u = \arctan x \Rightarrow du = \frac{dx}{1 + x^2}$; $dv = x\,dx \Rightarrow v = \frac{x^2}{2}$.`}</T>
               </Step>,
               <Step key="2" title="Áp dụng công thức">
-                <MD>{String.raw`\int x\ln x\,dx = \frac{x^2}{2}\ln x - \int \frac{x^2}{2} \cdot \frac{dx}{x} = \frac{x^2}{2}\ln x - \frac{x^2}{4} + C`}</MD>
+                <MD>{String.raw`F(x) = \frac{x^2}{2}\arctan x - \int \frac{x^2}{2} \cdot \frac{dx}{1 + x^2} = \frac{x^2}{2}\arctan x - \frac{1}{2}\int \left(1 - \frac{1}{1 + x^2}\right)dx`}</MD>
+              </Step>,
+              <Step key="3" title="Hoàn tất">
+                <MD>{String.raw`F(x) = \frac{x^2}{2}\arctan x - \frac{1}{2}x + \frac{1}{2}\arctan x + C`}</MD>
               </Step>,
             ]}
-            answer="$\frac{x^2}{2}\ln x - \frac{x^2}{4} + C$"
+            answer="$\frac{x^2 + 1}{2}\arctan x - \frac{x}{2} + C$"
           />
         </>
       ),
@@ -80,14 +83,15 @@ export const chuong4: LectureChapter = {
           </Box>
           <Example
             title="Tách phân thức đơn giản"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Tính $\int \dfrac{dx}{x^2 - 3x + 2}$.`}</T>}
+            source={`${SRC} · tr. 18 (Ví dụ 4.10)`}
+            problem={<T>{String.raw`Tính $F(x) = \int \dfrac{dx}{(x^2 + 3)(x^2 - 1)}$.`}</T>}
             steps={[
-              <Step key="1" title="Phân tích mẫu">
-                <T>{String.raw`$x^2 - 3x + 2 = (x - 1)(x - 2)$, nên $\frac{1}{(x-1)(x-2)} = \frac{1}{x - 2} - \frac{1}{x - 1}$.`}</T>
+              <Step key="1" title="Công thức tách">
+                <T>{String.raw`Dùng $\frac{1}{(t + a)(t + b)} = \frac{1}{b - a}\left(\frac{1}{t + a} - \frac{1}{t + b}\right)$ hai lần (lần đầu với $t = x^2$):`}</T>
+                <MD>{String.raw`\frac{1}{(x^2 + 3)(x^2 - 1)} = \frac{1}{4}\left[\frac{1}{x^2 - 1} - \frac{1}{x^2 + 3}\right] = \frac{1}{8}\cdot\frac{1}{x - 1} - \frac{1}{8}\cdot\frac{1}{x + 1} - \frac{1}{4}\cdot\frac{1}{x^2 + 3}`}</MD>
               </Step>,
-              <Step key="2" title="Lấy nguyên hàm">
-                <MD>{String.raw`\int \frac{dx}{x^2 - 3x + 2} = \ln|x - 2| - \ln|x - 1| + C = \ln\left|\frac{x - 2}{x - 1}\right| + C`}</MD>
+              <Step key="2" title="Lấy nguyên hàm từng phân thức">
+                <MD>{String.raw`F(x) = \frac{1}{8}\ln\left|\frac{x - 1}{x + 1}\right| - \frac{1}{4\sqrt{3}}\arctan\frac{x}{\sqrt{3}} + C`}</MD>
               </Step>,
             ]}
           />
@@ -118,18 +122,18 @@ export const chuong4: LectureChapter = {
             />
           </Box>
           <Example
-            title="Giới hạn tổng bằng tích phân"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Tính $\displaystyle\lim_{n\to\infty} \frac{1}{n}\sum_{k=1}^{n} \frac{1}{1 + (k/n)^2}$.`}</T>}
+            title="Tính tích phân bằng định nghĩa"
+            source={`${SRC} · tr. 37–38 (Ví dụ 3.22)`}
+            problem={<T>{String.raw`Bằng định nghĩa, tính $\int_0^1 x\,dx$ (Newton–Leibniz cho ngay kết quả $\frac{1}{2}$).`}</T>}
             steps={[
-              <Step key="1" title="Nhận dạng tổng Riemann">
-                <T>{String.raw`Đây là tổng Riemann của $f(x) = \frac{1}{1 + x^2}$ trên $[0, 1]$.`}</T>
+              <Step key="1" title="Chia đều và chọn điểm">
+                <T>{String.raw`$f(x) = x$ liên tục nên khả tích trên $[0, 1]$. Chia $[0, 1]$ thành $n$ đoạn bằng nhau bởi $x_i = \frac{i}{n}$, $\Delta x_i = \frac{1}{n}$; chọn $\xi_i = x_i$.`}</T>
               </Step>,
-              <Step key="2" title="Tính tích phân">
-                <MD>{String.raw`\int_0^1 \frac{dx}{1 + x^2} = \arctan 1 - \arctan 0 = \frac{\pi}{4}`}</MD>
+              <Step key="2" title="Tổng Riemann">
+                <MD>{String.raw`\sum_{i=1}^{n} \frac{i}{n} \cdot \frac{1}{n} = \frac{1}{n^2} \cdot \frac{n(n + 1)}{2} = \frac{n + 1}{2n} \xrightarrow{n \to \infty} \frac{1}{2}`}</MD>
               </Step>,
             ]}
-            answer="$\frac{\pi}{4}$"
+            answer="$\int_0^1 x\,dx = \frac{1}{2}$"
           />
         </>
       ),
@@ -148,17 +152,17 @@ export const chuong4: LectureChapter = {
           </Box>
           <Example
             title="Diện tích giữa hai đường"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Tính diện tích miền giới hạn bởi $y = x^2$ và $y = x$.`}</T>}
+            source={`${SRC} · tr. 64 (Ví dụ 4.34)`}
+            problem={<T>{String.raw`Tính diện tích hình phẳng giới hạn bởi $y = x$ và $y = x^3$.`}</T>}
             steps={[
               <Step key="1" title="Giao điểm">
-                <T>{String.raw`$x^2 = x \iff x = 0$ hoặc $x = 1$. Trên $[0, 1]$ có $x \ge x^2$.`}</T>
+                <T>{String.raw`$x = x^3 \iff x \in \{-1, 0, 1\}$. Hàm $|x - x^3|$ chẵn, nên dùng tính đối xứng.`}</T>
               </Step>,
               <Step key="2" title="Tích phân">
-                <MD>{String.raw`S = \int_0^1 (x - x^2)\,dx = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}`}</MD>
+                <MD>{String.raw`S = \int_{-1}^{1} |x - x^3|\,dx = 2\int_0^1 (x - x^3)\,dx = 2\left[\frac{x^2}{2} - \frac{x^4}{4}\right]_0^1 = \frac{1}{2}`}</MD>
               </Step>,
             ]}
-            answer="$S = \frac{1}{6}$"
+            answer="$S = \frac{1}{2}$"
           />
         </>
       ),
@@ -179,7 +183,7 @@ export const chuong4: LectureChapter = {
               ]}
             />
           </Box>
-          <Box kind="formula" title="Hai tích phân mẫu" source={`${SRC} · tr. 98, 117`}>
+          <Box kind="formula" title="Hai tích phân mẫu" source={`${SRC} · tr. 103 (Ví dụ 4.51), tr. 112–120`}>
             <MD>{String.raw`\int_1^{+\infty} \frac{dx}{x^\alpha} \text{ hội tụ} \iff \alpha > 1, \qquad \int_0^1 \frac{dx}{x^\alpha} \text{ hội tụ} \iff \alpha < 1`}</MD>
           </Box>
           <Box kind="theorem" title="Tiêu chuẩn so sánh (hàm không âm)" source={`${SRC} · tr. 105–107, 122–124`}>
@@ -192,18 +196,33 @@ export const chuong4: LectureChapter = {
             />
           </Box>
           <Example
-            title="Xét hội tụ bằng so sánh giới hạn"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Xét sự hội tụ của $\displaystyle\int_1^{+\infty} \frac{x + 1}{x^3 + 2}\,dx$ và $\displaystyle\int_0^1 \frac{dx}{\sqrt{x}(1 + x)}$.`}</T>}
+            title="Tính trực tiếp theo định nghĩa"
+            source={`${SRC} · tr. 96 (Ví dụ 3.47)`}
+            problem={<T>{String.raw`Tính $\displaystyle\int_0^{+\infty} \frac{dx}{1 + x^2}$, $\displaystyle\int_0^{+\infty} \sin x\,dx$ và $\displaystyle\int_1^{+\infty} \frac{x\,dx}{x^2 + 1}$.`}</T>}
             steps={[
-              <Step key="1" title="Tích phân thứ nhất (loại 1)">
-                <T>{String.raw`Khi $x \to +\infty$: $\frac{x + 1}{x^3 + 2} \sim \frac{1}{x^2}$, mà $\int_1^\infty \frac{dx}{x^2}$ hội tụ ($\alpha = 2 > 1$). Vậy hội tụ.`}</T>
+              <Step key="1" title="Tích phân thứ nhất">
+                <T>{String.raw`$\lim_{b\to+\infty} \arctan b - \arctan 0 = \frac{\pi}{2}$: hội tụ.`}</T>
               </Step>,
-              <Step key="2" title="Tích phân thứ hai (loại 2 tại $x = 0$)">
-                <T>{String.raw`Khi $x \to 0^+$: $\frac{1}{\sqrt{x}(1 + x)} \sim \frac{1}{x^{1/2}}$, $\alpha = \frac{1}{2} < 1$ nên hội tụ.`}</T>
+              <Step key="2" title="Tích phân thứ hai">
+                <T>{String.raw`$\int_0^b \sin x\,dx = 1 - \cos b$ không có giới hạn khi $b \to +\infty$: phân kỳ.`}</T>
+              </Step>,
+              <Step key="3" title="Tích phân thứ ba">
+                <T>{String.raw`$\frac{1}{2}\ln(x^2 + 1)\Big|_1^{b} \to +\infty$: phân kỳ, bằng $+\infty$.`}</T>
               </Step>,
             ]}
-            answer="Cả hai đều hội tụ"
+          />
+          <Example
+            title="Xét hội tụ bằng so sánh"
+            source={`${SRC} · tr. 111 (Ví dụ 4.53)`}
+            problem={<T>{String.raw`Xét sự hội tụ của $\displaystyle\int_0^{+\infty} \frac{\cos \alpha x}{k^2 + x^2}dx$ ($k \ne 0$) và $\displaystyle\int_1^{+\infty} \frac{x\,dx}{\sqrt{e^{2x} - 1}}$.`}</T>}
+            steps={[
+              <Step key="1" title="Tích phân thứ nhất: hội tụ tuyệt đối">
+                <T>{String.raw`$\left|\frac{\cos\alpha x}{k^2 + x^2}\right| \le \frac{1}{k^2 + x^2} \sim \frac{1}{x^2}$ khi $x \to +\infty$, mà $\int \frac{dx}{x^2}$ hội tụ. Vậy tích phân hội tụ tuyệt đối.`}</T>
+              </Step>,
+              <Step key="2" title="Tích phân thứ hai">
+                <T>{String.raw`$\frac{x}{\sqrt{e^{2x} - 1}} = \frac{x}{e^x\sqrt{1 - e^{-2x}}} \sim \frac{x}{e^x}$ khi $x \to +\infty$, và $\int_1^{+\infty} x e^{-x}dx$ hội tụ (Ví dụ 4.52). Vậy hội tụ.`}</T>
+              </Step>,
+            ]}
           />
         </>
       ),

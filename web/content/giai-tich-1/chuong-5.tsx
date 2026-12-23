@@ -4,7 +4,7 @@ import { q } from "@/components/lecture/q";
 import { Quiz } from "@/components/lecture/quiz";
 import type { LectureChapter } from "../types";
 
-/** Chương V theo slide giảng viên `Chuong 5.pdf` (124 trang). Phần II dùng đề mẫu cuối kỳ mã 102. */
+/** Chương V theo slide giảng viên `Chuong 5.pdf` (123 trang), đối chiếu từng trang. Phần II dùng đề mẫu cuối kỳ mã 102. */
 const SRC = "Chuong 5.pdf";
 
 export const chuong5: LectureChapter = {
@@ -16,15 +16,15 @@ export const chuong5: LectureChapter = {
     {
       id: "chuoi-so",
       part: 1,
-      kicker: `Mục 5.1 · ${SRC} tr. 3–14`,
+      kicker: `Mục 5.1.1 · ${SRC} tr. 3–14`,
       title: "Chuỗi số: hội tụ, điều kiện cần, chuỗi hình học",
-      navTitle: "5.1 Chuỗi số",
+      navTitle: "5.1.1 Chuỗi số",
       body: (
         <>
           <Box kind="def" title="Chuỗi số và tổng riêng" source={`${SRC} · tr. 3–5`}>
             <T>{String.raw`Với dãy $\{u_n\}$, lập tổng riêng $S_n = u_1 + \dots + u_n$. Chuỗi $\sum_{n=1}^{\infty} u_n$ **hội tụ** về $S$ nếu $\lim S_n = S$ hữu hạn; ngược lại là phân kỳ.`}</T>
           </Box>
-          <Box kind="theorem" title="Điều kiện cần và chuỗi hình học" source={`${SRC} · tr. 7–10`}>
+          <Box kind="theorem" title="Điều kiện cần và chuỗi hình học" source={`${SRC} · tr. 9–10`}>
             <UL
               items={[
                 String.raw`Chuỗi hội tụ thì $u_n \to 0$. Dùng chiều phản đảo: $u_n \not\to 0$ thì chuỗi **phân kỳ**. Chiều ngược sai: $\sum \frac{1}{n}$ phân kỳ dù $\frac{1}{n} \to 0$.`,
@@ -34,18 +34,20 @@ export const chuong5: LectureChapter = {
             />
           </Box>
           <Example
-            title="Tính tổng chuỗi"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Tính $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 1)}$ và $\displaystyle\sum_{n=0}^{\infty} \frac{2^n + 1}{3^n}$.`}</T>}
+            title="Chuỗi cấp số nhân"
+            source={`${SRC} · tr. 10 (Ví dụ 5.3)`}
+            problem={<T>{String.raw`Xét sự hội tụ của chuỗi $\sum_{k=0}^{\infty} q^k = 1 + q + q^2 + \dots$`}</T>}
             steps={[
-              <Step key="1" title="Chuỗi thứ nhất: tổng lồng">
-                <T>{String.raw`$\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n + 1}$, nên $S_n = 1 - \frac{1}{n + 1} \to 1$.`}</T>
+              <Step key="1" title="Tổng riêng">
+                <T>{String.raw`$(1 + q + \dots + q^{n-1})(1 - q) = 1 - q^n$, nên $S_n = \frac{1 - q^n}{1 - q}$ khi $q \ne 1$ và $S_n = n$ khi $q = 1$.`}</T>
               </Step>,
-              <Step key="2" title="Chuỗi thứ hai: tách hai chuỗi hình học">
-                <MD>{String.raw`\sum_{n=0}^\infty \left(\frac{2}{3}\right)^n + \sum_{n=0}^\infty \left(\frac{1}{3}\right)^n = 3 + \frac{3}{2} = \frac{9}{2}`}</MD>
+              <Step key="2" title="$|q| < 1$">
+                <T>{String.raw`$q^n \to 0$ nên $S_n \to \frac{1}{1 - q}$: chuỗi hội tụ, tổng $\frac{1}{1 - q}$.`}</T>
+              </Step>,
+              <Step key="3" title="$|q| \ge 1$">
+                <T>{String.raw`$|q^n| \ge 1$ nên $q^n \not\to 0$: vi phạm điều kiện cần, chuỗi phân kỳ.`}</T>
               </Step>,
             ]}
-            answer="$1$ và $\frac{9}{2}$"
           />
         </>
       ),
@@ -53,12 +55,12 @@ export const chuong5: LectureChapter = {
     {
       id: "chuoi-duong",
       part: 1,
-      kicker: `Mục 5.2 · ${SRC} tr. 15–30`,
+      kicker: `Mục 5.1.2 · ${SRC} tr. 15–30`,
       title: "Chuỗi số dương: so sánh, D'Alembert, Cauchy, tích phân",
-      navTitle: "5.2 Chuỗi số dương",
+      navTitle: "5.1.2 Chuỗi số dương",
       body: (
         <>
-          <Box kind="theorem" title="Các tiêu chuẩn cho $u_n \ge 0$" source={`${SRC} · tr. 15–25`}>
+          <Box kind="theorem" title="Các tiêu chuẩn cho $u_n \ge 0$" source={`${SRC} · tr. 15–22`}>
             <UL
               items={[
                 String.raw`**So sánh**: $0 \le u_n \le v_n$: $\sum v_n$ hội tụ $\Rightarrow$ $\sum u_n$ hội tụ; $\sum u_n$ phân kỳ $\Rightarrow$ $\sum v_n$ phân kỳ. Dạng giới hạn: $\frac{u_n}{v_n} \to k \in (0, \infty)$ thì cùng tính chất.`,
@@ -72,21 +74,21 @@ export const chuong5: LectureChapter = {
             <MD>{String.raw`\sum_{n=1}^{\infty} \frac{1}{n^\alpha} \text{ hội tụ} \iff \alpha > 1`}</MD>
           </Box>
           <Example
-            title="Chọn đúng tiêu chuẩn"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Xét sự hội tụ: a) $\sum \dfrac{n^2}{2^n}$; b) $\sum \left(\dfrac{2n + 1}{3n - 1}\right)^n$; c) $\sum \dfrac{n + 1}{n^3 + 2}$.`}</T>}
+            title="Ba cách so sánh"
+            source={`${SRC} · tr. 25 (Ví dụ 5.5)`}
+            problem={<T>{String.raw`Xét sự hội tụ: a) $\sum \dfrac{\arctan n^3}{n^2 + 1}$; b) $\sum\left(1 - \cos\dfrac{2}{n}\right)$; c) $\sum\left(\ln(\sqrt{n} + 1) - \frac{1}{2}\ln n\right)$.`}</T>}
             steps={[
-              <Step key="1" title="a) D'Alembert">
-                <T>{String.raw`$\frac{u_{n+1}}{u_n} = \frac{(n + 1)^2}{2n^2} \to \frac{1}{2} < 1$: hội tụ.`}</T>
+              <Step key="1" title="a) Chặn trên">
+                <T>{String.raw`$\frac{\arctan n^3}{n^2 + 1} \le \frac{\pi}{2} \cdot \frac{1}{n^2}$, mà $\sum \frac{1}{n^2}$ hội tụ: hội tụ.`}</T>
               </Step>,
-              <Step key="2" title="b) Cauchy">
-                <T>{String.raw`$\sqrt[n]{u_n} = \frac{2n + 1}{3n - 1} \to \frac{2}{3} < 1$: hội tụ.`}</T>
+              <Step key="2" title="b) Tương đương">
+                <T>{String.raw`$1 - \cos\frac{2}{n} = 2\sin^2\frac{1}{n} \sim \frac{2}{n^2}$: hội tụ.`}</T>
               </Step>,
-              <Step key="3" title="c) So sánh với Riemann">
-                <T>{String.raw`$\frac{n + 1}{n^3 + 2} \sim \frac{1}{n^2}$, $\alpha = 2 > 1$: hội tụ.`}</T>
+              <Step key="3" title="c) Gộp logarit rồi tương đương">
+                <T>{String.raw`$\ln(\sqrt{n} + 1) - \ln\sqrt{n} = \ln\left(1 + \frac{1}{\sqrt{n}}\right) \sim \frac{1}{n^{1/2}}$, $\alpha = \frac{1}{2} \le 1$: phân kỳ.`}</T>
               </Step>,
             ]}
-            answer="Cả ba đều hội tụ"
+            answer="a), b) hội tụ; c) phân kỳ"
           />
         </>
       ),
@@ -94,12 +96,12 @@ export const chuong5: LectureChapter = {
     {
       id: "dan-dau",
       part: 1,
-      kicker: `Mục 5.3 · ${SRC} tr. 31–38`,
+      kicker: `Mục 5.1.3–5.1.4 · ${SRC} tr. 31–38`,
       title: "Chuỗi đan dấu (Leibniz) và chuỗi có dấu bất kỳ",
-      navTitle: "5.3 Đan dấu, Leibniz",
+      navTitle: "5.1.3 Đan dấu, dấu bất kỳ",
       body: (
         <>
-          <Box kind="theorem" title="Leibniz và hội tụ tuyệt đối" source={`${SRC} · tr. 31–36`}>
+          <Box kind="theorem" title="Leibniz và hội tụ tuyệt đối" source={`${SRC} · tr. 31–34`}>
             <UL
               items={[
                 String.raw`**Leibniz**: $\sum (-1)^{n-1} u_n$ với $u_n \ge 0$ **giảm** và $u_n \to 0$ thì hội tụ.`,
@@ -109,15 +111,15 @@ export const chuong5: LectureChapter = {
             />
           </Box>
           <Example
-            title="Tuyệt đối hay bán hội tụ"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Xét $\sum \dfrac{(-1)^n}{\sqrt{n}}$ và $\sum \dfrac{\sin n}{n^2}$.`}</T>}
+            title="Leibniz và tổng của chuỗi hội tụ với chuỗi phân kỳ"
+            source={`${SRC} · tr. 33 (Ví dụ 5.10)`}
+            problem={<T>{String.raw`Xét $\sum \dfrac{(-1)^n}{n^\alpha}$ ($\alpha > 0$) và $\sum \dfrac{1 + (-1)^n\sqrt{n}}{n}$.`}</T>}
             steps={[
               <Step key="1" title="Chuỗi thứ nhất">
-                <T>{String.raw`$\frac{1}{\sqrt{n}}$ giảm về $0$: hội tụ theo Leibniz. Nhưng $\sum \frac{1}{\sqrt{n}}$ phân kỳ ($\alpha = \frac{1}{2}$). Vậy bán hội tụ.`}</T>
+                <T>{String.raw`$\frac{1}{n^\alpha}$ giảm về $0$, thỏa Leibniz nên hội tụ. Riêng $\sum \frac{(-1)^n}{\sqrt{n}}$ hội tụ nhưng $\sum \frac{1}{\sqrt{n}}$ phân kỳ: bán hội tụ.`}</T>
               </Step>,
-              <Step key="2" title="Chuỗi thứ hai">
-                <T>{String.raw`$\left|\frac{\sin n}{n^2}\right| \le \frac{1}{n^2}$ hội tụ, nên chuỗi hội tụ tuyệt đối.`}</T>
+              <Step key="2" title="Chuỗi thứ hai: tách thành hai chuỗi">
+                <T>{String.raw`$\frac{1 + (-1)^n\sqrt{n}}{n} = \frac{1}{n} + \frac{(-1)^n}{\sqrt{n}}$. Chuỗi $\sum \frac{(-1)^n}{\sqrt{n}}$ hội tụ, chuỗi điều hòa $\sum \frac{1}{n}$ phân kỳ. Theo nhận xét 6 (tr. 33): hội tụ cộng phân kỳ là phân kỳ.`}</T>
               </Step>,
             ]}
           />
@@ -127,34 +129,35 @@ export const chuong5: LectureChapter = {
     {
       id: "chuoi-luy-thua",
       part: 1,
-      kicker: `Mục 5.4–5.5 · ${SRC} tr. 39–70`,
+      kicker: `Mục 5.2–5.3.1 · ${SRC} tr. 39–70`,
       title: "Chuỗi hàm và chuỗi lũy thừa: bán kính, miền hội tụ",
-      navTitle: "5.4 Chuỗi lũy thừa",
+      navTitle: "5.2–5.3 Chuỗi hàm, lũy thừa",
       body: (
         <>
           <Box kind="def" title="Chuỗi hàm" source={`${SRC} · tr. 39–54`}>
             <T>{String.raw`$\sum u_n(x)$ có **miền hội tụ** là tập các $x$ làm chuỗi số hội tụ. Hội tụ đều (tiêu chuẩn Weierstrass: $|u_n(x)| \le a_n$ với $\sum a_n$ hội tụ) cho phép lấy giới hạn, đạo hàm, tích phân từng số hạng.`}</T>
           </Box>
-          <Box kind="formula" title="Bán kính hội tụ của $\sum a_n (x - x_0)^n$" source={`${SRC} · tr. 55–58`}>
+          <Box kind="formula" title="Bán kính hội tụ của $\sum a_n (x - x_0)^n$" source={`${SRC} · tr. 57–58`}>
             <MD>{String.raw`R = \lim_{n\to\infty} \left|\frac{a_n}{a_{n+1}}\right| \quad \text{hoặc} \quad R = \frac{1}{\lim \sqrt[n]{|a_n|}}`}</MD>
             <T>{String.raw`Chuỗi hội tụ tuyệt đối khi $|x - x_0| < R$, phân kỳ khi $|x - x_0| > R$. Tại hai đầu mút $x_0 \pm R$ phải **xét riêng** bằng chuỗi số.`}</T>
           </Box>
           <Example
             title="Tìm miền hội tụ"
-            source={`${SRC} · tr. 59–60 (dạng bài)`}
-            problem={<T>{String.raw`Tìm miền hội tụ của $\displaystyle\sum_{n=1}^{\infty} \frac{(x - 2)^n}{n \cdot 3^n}$.`}</T>}
+            source={`${SRC} · tr. 59–60 (Ví dụ 5.17, 5.18)`}
+            problem={<T>{String.raw`Tìm miền hội tụ: a) $\sum_{n\ge1} \dfrac{x^n}{n}$; b) $\sum_{n\ge0} \dfrac{x^n}{n!}$; c) $\sum_{n\ge1} \dfrac{2^n}{2n - 1}(x - 5)^{3n}$.`}</T>}
             steps={[
-              <Step key="1" title="Bán kính">
-                <T>{String.raw`$a_n = \frac{1}{n 3^n}$, $\left|\frac{a_n}{a_{n+1}}\right| = \frac{3(n + 1)}{n} \to 3$. Hội tụ khi $|x - 2| < 3$, tức $-1 < x < 5$.`}</T>
+              <Step key="1" title="a) $R = 1$, xét hai đầu mút">
+                <T>{String.raw`$\left|\frac{a_{n+1}}{a_n}\right| = \frac{n}{n + 1} \to 1$, nên $R = 1$. Tại $x = -1$: $\sum \frac{(-1)^n}{n}$ hội tụ (Leibniz). Tại $x = 1$: chuỗi điều hòa phân kỳ. Miền hội tụ $[-1, 1)$.`}</T>
               </Step>,
-              <Step key="2" title="Đầu mút $x = 5$">
-                <T>{String.raw`Chuỗi thành $\sum \frac{1}{n}$: phân kỳ.`}</T>
+              <Step key="2" title="b) $R = \infty$">
+                <T>{String.raw`$\frac{n!}{(n + 1)!} = \frac{1}{n + 1} \to 0$, nên $R = \infty$: hội tụ với mọi $x$.`}</T>
               </Step>,
-              <Step key="3" title="Đầu mút $x = -1$">
-                <T>{String.raw`Chuỗi thành $\sum \frac{(-1)^n}{n}$: hội tụ theo Leibniz.`}</T>
+              <Step key="3" title="c) Đổi biến $X = (x - 5)^3$">
+                <T>{String.raw`Chuỗi $\sum \frac{2^n}{2n - 1}X^n$ có $\left|\frac{a_{n+1}}{a_n}\right| \to 2$, nên $R_X = \frac{1}{2}$. Tại $X = -\frac{1}{2}$: $\sum \frac{(-1)^n}{2n - 1}$ hội tụ; tại $X = \frac{1}{2}$: $\sum \frac{1}{2n - 1}$ phân kỳ.`}</T>
+                <MD>{String.raw`-\frac{1}{2} \le (x - 5)^3 < \frac{1}{2} \iff 5 - \frac{1}{\sqrt[3]{2}} \le x < 5 + \frac{1}{\sqrt[3]{2}}`}</MD>
               </Step>,
             ]}
-            answer="Miền hội tụ $[-1, 5)$"
+            answer="a) $[-1, 1)$; b) $\mathbb{R}$; c) $\left[5 - \frac{1}{\sqrt[3]{2}}, 5 + \frac{1}{\sqrt[3]{2}}\right)$"
           />
         </>
       ),
@@ -162,33 +165,52 @@ export const chuong5: LectureChapter = {
     {
       id: "taylor-fourier",
       part: 1,
-      kicker: `Mục 5.6–5.7 · ${SRC} tr. 71–110`,
+      kicker: `Mục 5.3.2 và 5.4 · ${SRC} tr. 71–110`,
       title: "Khai triển Taylor và chuỗi Fourier",
-      navTitle: "5.6 Taylor, Fourier",
+      navTitle: "5.3.2, 5.4 Taylor, Fourier",
       body: (
         <>
-          <Box kind="formula" title="Khai triển Maclaurin thành chuỗi" source={`${SRC} · tr. 78–86`}>
+          <Box kind="formula" title="Khai triển Maclaurin thành chuỗi" source={`${SRC} · tr. 78–83, 121`}>
             <MD>{String.raw`e^x = \sum_{n=0}^\infty \frac{x^n}{n!}, \quad \sin x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n+1}}{(2n+1)!}, \quad \cos x = \sum_{n=0}^\infty \frac{(-1)^n x^{2n}}{(2n)!} \quad (x \in \mathbb{R})`}</MD>
             <MD>{String.raw`\frac{1}{1 - x} = \sum_{n=0}^\infty x^n, \qquad \ln(1 + x) = \sum_{n=1}^\infty \frac{(-1)^{n-1}x^n}{n} \quad (|x| < 1)`}</MD>
             <T>{String.raw`Mẹo: biến đổi hàm cần khai triển về các hàm trong bảng (hạ bậc lượng giác, tách phân thức, đổi biến $t = x - x_0$).`}</T>
           </Box>
-          <Box kind="formula" title="Chuỗi Fourier chu kỳ $2l$" source={`${SRC} · tr. 91–106`}>
+          <Box kind="formula" title="Chuỗi Fourier chu kỳ $2l$" source={`${SRC} · tr. 94, 99–104`}>
             <MD>{String.raw`f(x) \sim \frac{a_0}{2} + \sum_{n=1}^\infty \left(a_n \cos\frac{n\pi x}{l} + b_n \sin\frac{n\pi x}{l}\right)`}</MD>
             <MD>{String.raw`a_n = \frac{1}{l}\int_{-l}^{l} f(x)\cos\frac{n\pi x}{l}dx, \qquad b_n = \frac{1}{l}\int_{-l}^{l} f(x)\sin\frac{n\pi x}{l}dx`}</MD>
             <T>{String.raw`$f$ lẻ thì $a_n = 0$ (chuỗi sin) và $b_n = \frac{2}{l}\int_0^l f(x)\sin\frac{n\pi x}{l}dx$; $f$ chẵn thì $b_n = 0$. **Dirichlet**: tại điểm gián đoạn, chuỗi hội tụ về trung bình $\frac{f(x^-) + f(x^+)}{2}$.`}</T>
           </Box>
           <Example
-            title="Khai triển thành chuỗi Maclaurin"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Khai triển $f(x) = \dfrac{1}{x^2 - 3x + 2}$ thành chuỗi Maclaurin.`}</T>}
+            title="Khai triển thành chuỗi lũy thừa của $x - 1$"
+            source={`${SRC} · tr. 85 (Ví dụ 5.26)`}
+            problem={<T>{String.raw`Khai triển $f(x) = \dfrac{x}{(x + 1)(x + 2)} = \dfrac{2}{x + 2} - \dfrac{1}{x + 1}$ thành chuỗi lũy thừa của $x - 1$.`}</T>}
             steps={[
-              <Step key="1" title="Tách phân thức">
-                <T>{String.raw`$f = \frac{1}{x - 2} - \frac{1}{x - 1} = \frac{1}{1 - x} - \frac{1}{2}\cdot\frac{1}{1 - x/2}$.`}</T>
+              <Step key="1" title="Hệ số Taylor tại $x_0 = 1$">
+                <MD>{String.raw`f^{(k)}(x) = (-1)^k k!\left(\frac{2}{(x + 2)^{k+1}} - \frac{1}{(x + 1)^{k+1}}\right) \implies \frac{f^{(k)}(1)}{k!} = (-1)^k\left(\frac{2}{3^{k+1}} - \frac{1}{2^{k+1}}\right)`}</MD>
               </Step>,
-              <Step key="2" title="Dùng chuỗi hình học">
-                <MD>{String.raw`f(x) = \sum_{n=0}^\infty x^n - \sum_{n=0}^\infty \frac{x^n}{2^{n+1}} = \sum_{n=0}^\infty \left(1 - \frac{1}{2^{n+1}}\right)x^n, \quad |x| < 1`}</MD>
+              <Step key="2" title="Miền khai triển">
+                <T>{String.raw`$f$ không xác định tại $x = -1$ và $x = -2$; điểm gần $x_0 = 1$ nhất là $-1$, nên chỉ khai triển được khi $|x - 1| < 2$, tức $-1 < x < 3$.`}</T>
+                <MD>{String.raw`f(x) = \sum_{n=0}^\infty (-1)^n\left(\frac{2}{3^{n+1}} - \frac{1}{2^{n+1}}\right)(x - 1)^n, \quad -1 < x < 3`}</MD>
               </Step>,
             ]}
+          />
+          <Example
+            title="Chuỗi Fourier của hàm chẵn"
+            source={`${SRC} · tr. 105 (Ví dụ 5.32)`}
+            problem={<T>{String.raw`Khai triển thành chuỗi Fourier hàm $f$ tuần hoàn chu kỳ $2\pi$, $f(x) = |x|$ trên $[-\pi, \pi]$. Từ đó tính $S = \sum_{m=0}^\infty \frac{1}{(2m + 1)^2}$.`}</T>}
+            steps={[
+              <Step key="1" title="Hàm chẵn nên $b_n = 0$">
+                <MD>{String.raw`a_0 = \frac{2}{\pi}\int_0^\pi x\,dx = \pi, \qquad a_n = \frac{2}{\pi}\int_0^\pi x\cos nx\,dx = \frac{2}{\pi n^2}\big((-1)^n - 1\big)`}</MD>
+                <T>{String.raw`Vậy $a_{2m} = 0$ và $a_{2m+1} = -\frac{4}{\pi(2m + 1)^2}$.`}</T>
+              </Step>,
+              <Step key="2" title="Chuỗi Fourier">
+                <MD>{String.raw`|x| = \frac{\pi}{2} - \frac{4}{\pi}\sum_{m=0}^\infty \frac{\cos(2m + 1)x}{(2m + 1)^2}, \quad x \in [-\pi, \pi]`}</MD>
+              </Step>,
+              <Step key="3" title="Thay $x = 0$">
+                <T>{String.raw`$0 = \frac{\pi}{2} - \frac{4}{\pi}S$, nên $S = \frac{\pi^2}{8}$.`}</T>
+              </Step>,
+            ]}
+            answer="$S = \frac{\pi^2}{8}$"
           />
         </>
       ),
@@ -203,7 +225,7 @@ export const chuong5: LectureChapter = {
         <>
           <Example
             title="Câu 2 · tiêu chuẩn so sánh"
-            source="Đề 102 · áp dụng 5.2"
+            source="Đề 102 · áp dụng 5.1.2"
             problem={<T>{String.raw`Cho $0 \le a_n \le b_n$, chuỗi (I) $\sum a_n$ và (II) $\sum b_n$. Khẳng định sai là: "(II) phân kỳ thì (I) phân kỳ".`}</T>}
             steps={[
               <Step key="1" title="Phản ví dụ">
@@ -214,7 +236,7 @@ export const chuong5: LectureChapter = {
           />
           <Example
             title="Câu 16 · tổng chuỗi bằng $e^x$"
-            source="Đề 102 · áp dụng 5.6"
+            source="Đề 102 · áp dụng 5.3.2"
             problem={<T>{String.raw`Tính $\displaystyle\sum_{n=1}^{\infty} \frac{3^{n-2}}{n!}$.`}</T>}
             steps={[
               <Step key="1" title="Đưa về chuỗi $e^3$">
@@ -226,7 +248,7 @@ export const chuong5: LectureChapter = {
           />
           <Example
             title="Câu 32 · hai chuỗi"
-            source="Đề 102 · áp dụng 5.2–5.3"
+            source="Đề 102 · áp dụng 5.1.2–5.1.3"
             problem={<T>{String.raw`(I) $\sum \dfrac{(-1)^{n-1} n}{n^2 + 1}$; (II) $\sum\left(\sin\dfrac{1}{n} + \dfrac{1}{2^n}\right)$.`}</T>}
             steps={[
               <Step key="1" title="(I) Leibniz">
@@ -240,7 +262,7 @@ export const chuong5: LectureChapter = {
           />
           <Example
             title="Câu 38 · miền hội tụ"
-            source="Đề 102 · áp dụng 5.4"
+            source="Đề 102 · áp dụng 5.3.1"
             problem={<T>{String.raw`Tìm miền hội tụ của $\displaystyle\sum_{n=1}^\infty \left(\frac{n + 1}{3n + 2}\right)^n x^n$.`}</T>}
             steps={[
               <Step key="1" title="Bán kính theo Cauchy">
@@ -265,7 +287,7 @@ export const chuong5: LectureChapter = {
         <>
           <Example
             title="Câu 6 · hạ bậc rồi khai triển"
-            source="Đề 102 · áp dụng 5.6"
+            source="Đề 102 · áp dụng 5.3.2"
             problem={<T>{String.raw`Khai triển Maclaurin của $f(x) = \cos^2 2x$.`}</T>}
             steps={[
               <Step key="1" title="Hạ bậc">
@@ -279,7 +301,7 @@ export const chuong5: LectureChapter = {
           />
           <Example
             title="Câu 21 · chuỗi Fourier sin"
-            source="Đề 102 · áp dụng 5.7"
+            source="Đề 102 · áp dụng 5.4"
             problem={<T>{String.raw`Khai triển $f(x) = x$ trên $(0, 3)$ thành chuỗi Fourier theo các hàm sin.`}</T>}
             steps={[
               <Step key="1" title="Thác triển lẻ, $l = 3$">
@@ -294,7 +316,7 @@ export const chuong5: LectureChapter = {
           />
           <Example
             title="Câu 40 · khai triển Taylor tại $x_0 = 2$"
-            source="Đề 102 · áp dụng 5.6"
+            source="Đề 102 · áp dụng 5.3.2"
             problem={<T>{String.raw`Khai triển $f(x) = (x - 2)^3 e^{5x}$ theo lũy thừa của $x - 2$.`}</T>}
             steps={[
               <Step key="1" title="Tách $e^{5x}$">

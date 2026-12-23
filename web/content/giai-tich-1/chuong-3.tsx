@@ -4,14 +4,14 @@ import { q } from "@/components/lecture/q";
 import { Quiz } from "@/components/lecture/quiz";
 import type { LectureChapter } from "../types";
 
-/** Chương III theo slide giảng viên `Chuong 3.pdf` (99 trang). Phần II dùng đề mẫu cuối kỳ mã 102. */
+/** Chương III theo slide giảng viên `Chuong 3.pdf` (98 trang), đối chiếu từng trang. Phần II dùng đề mẫu cuối kỳ mã 102. */
 const SRC = "Chuong 3.pdf";
 
 export const chuong3: LectureChapter = {
   subject: "giai-tich-1",
   slug: "chuong-3",
   number: 3,
-  title: "Phép tính vi phân hàm một biến",
+  title: "Phép tính vi phân của hàm số một biến số",
   sections: [
     {
       id: "dao-ham",
@@ -25,8 +25,8 @@ export const chuong3: LectureChapter = {
             <MD>{String.raw`f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}`}</MD>
             <T>{String.raw`Đạo hàm trái $f'(x_0^-)$, phải $f'(x_0^+)$ lấy giới hạn một phía. $f$ có đạo hàm tại $x_0$ khi và chỉ khi hai đạo hàm một phía tồn tại và bằng nhau. Ý nghĩa hình học: $f'(x_0)$ là hệ số góc tiếp tuyến tại $(x_0, f(x_0))$.`}</T>
           </Box>
-          <Box kind="theorem" title="Khả vi thì liên tục" source={`${SRC} · tr. 6`}>
-            <T>{String.raw`$f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$. Chiều ngược lại sai: $f(x) = |x|$ liên tục tại $0$ nhưng $f'(0^-) = -1 \ne 1 = f'(0^+)$.`}</T>
+          <Box kind="theorem" title="Khả vi thì liên tục" source={`${SRC} · tr. 6–8`}>
+            <T>{String.raw`$f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$. Chiều ngược lại sai. Slide tr. 8 dùng $f(x) = x\sin\frac{1}{x}$ ($x \ne 0$), $f(0) = 0$: $f$ liên tục tại $0$ vì $\left|x\sin\frac{1}{x}\right| \le |x| \to 0$, nhưng $\frac{f(x) - f(0)}{x - 0} = \sin\frac{1}{x}$ không có giới hạn khi $x \to 0$, nên $f$ không khả vi tại $0$.`}</T>
           </Box>
           <Box kind="formula" title="Quy tắc tính" source={`${SRC} · tr. 8–21`}>
             <UL
@@ -41,7 +41,7 @@ export const chuong3: LectureChapter = {
           </Box>
           <Example
             title="Đạo hàm hàm mũ–lũy thừa"
-            source="Ví dụ minh họa"
+            source="Ví dụ minh họa (dùng cho câu 30 đề 102)"
             problem={<T>{String.raw`Tính đạo hàm của $y = x^x$, $x > 0$.`}</T>}
             steps={[
               <Step key="1" title="Lấy logarit">
@@ -67,28 +67,47 @@ export const chuong3: LectureChapter = {
           <Box kind="def" title="Vi phân cấp một" source={`${SRC} · tr. 23–26`}>
             <T>{String.raw`$f$ khả vi tại $x_0$ khi $\Delta f = A \Delta x + o(\Delta x)$; khi đó $A = f'(x_0)$ và vi phân $df(x_0) = f'(x_0)\,dx$. Ứng dụng tính gần đúng: $f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\Delta x$. Vi phân cấp một có **tính bất biến**: $df = f'(u)\,du$ dù $u$ là biến độc lập hay hàm.`}</T>
           </Box>
-          <Box kind="formula" title="Đạo hàm cấp $n$ thường gặp" source={`${SRC} · tr. 29–35`}>
+          <Box kind="formula" title="Đạo hàm cấp $n$ thường gặp" source={`${SRC} · tr. 31–35, 41`}>
             <MD>{String.raw`(e^{ax})^{(n)} = a^n e^{ax}, \qquad (\sin x)^{(n)} = \sin\left(x + \frac{n\pi}{2}\right), \qquad (\cos x)^{(n)} = \cos\left(x + \frac{n\pi}{2}\right)`}</MD>
             <MD>{String.raw`\left(\frac{1}{x + a}\right)^{(n)} = \frac{(-1)^n n!}{(x + a)^{n+1}}, \qquad \big(\ln(x + a)\big)^{(n)} = \frac{(-1)^{n-1}(n - 1)!}{(x + a)^n}`}</MD>
             <T>{String.raw`**Công thức Leibniz**: $(uv)^{(n)} = \sum_{k=0}^{n} C_n^k u^{(k)} v^{(n-k)}$. Dùng khi một thừa số là đa thức bậc thấp (đạo hàm cao bị triệt tiêu).`}</T>
             <T>{String.raw`**Vi phân cấp cao** (với $x$ là biến độc lập): $d^n f = f^{(n)}(x)\,dx^n$. Vi phân cấp $\ge 2$ không còn tính bất biến.`}</T>
           </Box>
           <Example
-            title="Đạo hàm cấp cao bằng Leibniz"
-            source={`${SRC} · tr. 36–37 (dạng bài)`}
-            problem={<T>{String.raw`Tính $y^{(20)}$ của $y = x^2 e^{2x}$.`}</T>}
+            title="Vi phân và tính gần đúng"
+            source={`${SRC} · tr. 27 (Ví dụ 13)`}
+            problem={<T>{String.raw`Cho $y = \arcsin\dfrac{1 - x}{1 + x}$. a) Tìm vi phân $dy$. b) Tính $dy$ tại $x = 4$ với $\Delta x = 0{,}02$.`}</T>}
             steps={[
-              <Step key="1" title="Chọn $u = x^2$, $v = e^{2x}$">
-                <T>{String.raw`$u' = 2x$, $u'' = 2$, $u^{(k)} = 0$ với $k \ge 3$. $v^{(m)} = 2^m e^{2x}$. Chỉ còn 3 số hạng $k = 0, 1, 2$.`}</T>
+              <Step key="1" title="Miền xác định">
+                <T>{String.raw`Cần $-1 \le \frac{1 - x}{1 + x} \le 1$. Viết $\frac{1 - x}{1 + x} = \frac{2}{1 + x} - 1$: điều kiện thành $0 \le \frac{2}{1 + x} \le 2$, tức $x \ge 0$.`}</T>
               </Step>,
-              <Step key="2" title="Áp dụng Leibniz">
-                <MD>{String.raw`y^{(20)} = x^2 \cdot 2^{20} e^{2x} + 20 \cdot 2x \cdot 2^{19} e^{2x} + \frac{20 \cdot 19}{2} \cdot 2 \cdot 2^{18} e^{2x}`}</MD>
+              <Step key="2" title="Đạo hàm hàm hợp">
+                <MD>{String.raw`y' = \frac{1}{\sqrt{1 - \frac{(1 - x)^2}{(1 + x)^2}}} \cdot \frac{-2}{(1 + x)^2} = \frac{-2}{(1 + x)^2 \sqrt{\frac{4x}{(1 + x)^2}}} = \frac{-1}{(1 + x)\sqrt{x}}`}</MD>
+                <T>{String.raw`Vậy $dy = \dfrac{-1}{(1 + x)\sqrt{x}}\,dx$.`}</T>
               </Step>,
-              <Step key="3" title="Rút gọn">
-                <MD>{String.raw`y^{(20)} = 2^{20} e^{2x}\left(x^2 + 20x + 95\right)`}</MD>
+              <Step key="3" title="Thay số">
+                <T>{String.raw`$dy(4) = \frac{-1}{5 \cdot 2}\,dx = -\frac{1}{10}dx$. Với $\Delta x = 0{,}02$: $dy(4) = -0{,}002$.`}</T>
               </Step>,
             ]}
-            answer="$y^{(20)} = 2^{20}e^{2x}(x^2 + 20x + 95)$"
+            answer="$dy = -\frac{dx}{(1 + x)\sqrt{x}}$; $dy(4) = -0{,}002$"
+          />
+          <Example
+            title="Đạo hàm cấp $n$ bằng công thức Leibniz"
+            source={`${SRC} · tr. 37 (Ví dụ 17)`}
+            problem={<T>{String.raw`Cho $f(x) = x^3 \ln(x + 1)$. Tính $f^{(n)}(0)$ với $n > 3$.`}</T>}
+            steps={[
+              <Step key="1" title="Chọn $U = x^3$, $V = \ln(x + 1)$">
+                <T>{String.raw`$U' = 3x^2$, $U'' = 6x$, $U''' = 6$, $U^{(k)} = 0$ với $k \ge 4$. Và $V^{(k)} = \frac{(-1)^{k-1}(k - 1)!}{(x + 1)^k}$ với $k \ge 1$.`}</T>
+              </Step>,
+              <Step key="2" title="Leibniz, chỉ còn 4 số hạng">
+                <MD>{String.raw`f^{(n)} = C_n^0 x^3 V^{(n)} + C_n^1 3x^2 V^{(n-1)} + C_n^2 6x V^{(n-2)} + C_n^3 \cdot 6 \cdot V^{(n-3)}`}</MD>
+              </Step>,
+              <Step key="3" title="Thay $x = 0$">
+                <T>{String.raw`Ba số hạng đầu chứa $x$ nên bằng $0$. Còn lại:`}</T>
+                <MD>{String.raw`f^{(n)}(0) = 6\,C_n^3\,(-1)^{n-4}(n - 4)! = 6 \cdot \frac{n!}{3!\,(n - 3)!}(-1)^n (n - 4)! = (-1)^n \frac{n!}{n - 3}`}</MD>
+              </Step>,
+            ]}
+            answer="$f^{(n)}(0) = (-1)^n \frac{n!}{n - 3}$"
           />
         </>
       ),
@@ -96,12 +115,12 @@ export const chuong3: LectureChapter = {
     {
       id: "gia-tri-trung-binh",
       part: 1,
-      kicker: `Mục 3.4 · ${SRC} tr. 42–49`,
-      title: "Các định lý giá trị trung bình",
-      navTitle: "3.4 Định lý trung bình",
+      kicker: `Mục 3.5.1–3.5.2 · ${SRC} tr. 42–49`,
+      title: "Điều kiện cần của cực trị và các định lý giá trị trung bình",
+      navTitle: "3.5 Cực trị địa phương, định lý trung bình",
       body: (
         <>
-          <Box kind="theorem" title="Fermat, Rolle, Lagrange, Cauchy" source={`${SRC} · tr. 42–48`}>
+          <Box kind="theorem" title="Fermat, Rolle, Lagrange, Cauchy" source={`${SRC} · tr. 43–48`}>
             <UL
               items={[
                 String.raw`**Fermat**: $f$ đạt cực trị tại điểm trong $c$ và khả vi tại $c$ thì $f'(c) = 0$.`,
@@ -112,15 +131,15 @@ export const chuong3: LectureChapter = {
             />
           </Box>
           <Example
-            title="Chứng minh bất đẳng thức bằng Lagrange"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Chứng minh $\dfrac{b - a}{b} < \ln \dfrac{b}{a} < \dfrac{b - a}{a}$ với $0 < a < b$.`}</T>}
+            title="Dùng định lý Rolle với hàm phụ"
+            source={`${SRC} · tr. 46 (Ví dụ 20)`}
+            problem={<T>{String.raw`$f$ liên tục trên $[a, b]$, khả vi trên $(a, b)$, $f(a) = f(b) = 0$. Chứng minh với mọi hằng số $k$, phương trình $f'(x) = kf(x)$ có nghiệm trong $(a, b)$.`}</T>}
             steps={[
-              <Step key="1" title="Áp dụng Lagrange cho $f(x) = \ln x$ trên $[a, b]$">
-                <T>{String.raw`Có $c \in (a, b)$ với $\ln b - \ln a = \frac{1}{c}(b - a)$.`}</T>
+              <Step key="1" title="Hàm phụ">
+                <T>{String.raw`Xét $g(x) = f(x)e^{-kx}$: liên tục trên $[a, b]$, khả vi trên $(a, b)$, $g(a) = g(b) = 0$.`}</T>
               </Step>,
-              <Step key="2" title="Đánh giá $\frac{1}{c}$">
-                <T>{String.raw`$a < c < b \Rightarrow \frac{1}{b} < \frac{1}{c} < \frac{1}{a}$. Nhân với $b - a > 0$ được điều phải chứng minh.`}</T>
+              <Step key="2" title="Áp dụng Rolle">
+                <T>{String.raw`Có $c \in (a, b)$ với $g'(c) = 0$. Mà $g'(x) = e^{-kx}\big(f'(x) - kf(x)\big)$ và $e^{-kc} \ne 0$, nên $f'(c) = kf(c)$.`}</T>
               </Step>,
             ]}
           />
@@ -130,31 +149,31 @@ export const chuong3: LectureChapter = {
     {
       id: "taylor",
       part: 1,
-      kicker: `Mục 3.5 · ${SRC} tr. 50–63`,
+      kicker: `Mục 3.5 (Taylor) · ${SRC} tr. 50–63`,
       title: "Công thức Taylor và Maclaurin",
       navTitle: "3.5 Taylor, Maclaurin",
       body: (
         <>
-          <Box kind="formula" title="Công thức Taylor với phần dư Peano" source={`${SRC} · tr. 50–55`}>
+          <Box kind="formula" title="Công thức Taylor với phần dư Peano" source={`${SRC} · tr. 52, 56`}>
             <MD>{String.raw`f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + o\big((x - x_0)^n\big)`}</MD>
             <T>{String.raw`Với $x_0 = 0$ gọi là công thức **Maclaurin**. Phần dư Lagrange: $R_n = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - x_0)^{n+1}$, $c$ nằm giữa $x_0$ và $x$.`}</T>
           </Box>
-          <Box kind="formula" title="Năm khai triển Maclaurin phải thuộc" source={`${SRC} · tr. 57–60`}>
+          <Box kind="formula" title="Năm khai triển Maclaurin phải thuộc" source={`${SRC} · tr. 57–59, 96`}>
             <MD>{String.raw`\begin{aligned} e^x &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n) \\ \sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + (-1)^{n}\frac{x^{2n+1}}{(2n+1)!} + o(x^{2n+2}) \\ \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + (-1)^n \frac{x^{2n}}{(2n)!} + o(x^{2n+1}) \\ \ln(1 + x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n) \\ (1 + x)^\alpha &= 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots + o(x^n) \end{aligned}`}</MD>
           </Box>
           <Example
-            title="Dùng Maclaurin khử dạng vô định"
-            source="Ví dụ minh họa"
-            problem={<T>{String.raw`Tính $\displaystyle\lim_{x \to 0} \frac{x - \sin x}{x^3}$.`}</T>}
+            title="Viết công thức Taylor tại $x_0 = -2$"
+            source={`${SRC} · tr. 61 (Ví dụ 22)`}
+            problem={<T>{String.raw`Viết công thức Taylor của $f(x) = \dfrac{1}{1 + x}$ trong lân cận $x = -2$ đến số hạng $o\big((x + 2)^5\big)$.`}</T>}
             steps={[
-              <Step key="1" title="Khai triển đến bậc 3">
-                <T>{String.raw`$\sin x = x - \frac{x^3}{6} + o(x^3)$, nên $x - \sin x = \frac{x^3}{6} + o(x^3)$.`}</T>
+              <Step key="1" title="Cách 1: đưa về $\frac{1}{1 - X}$">
+                <T>{String.raw`$f(x) = \frac{1}{x + 2 - 1} = -\frac{1}{1 - (x + 2)}$. Dùng $\frac{1}{1 - X} = 1 + X + \dots + X^n + o(X^n)$ với $X = x + 2$.`}</T>
               </Step>,
-              <Step key="2" title="Chia và lấy giới hạn">
-                <MD>{String.raw`\lim_{x \to 0} \frac{\frac{x^3}{6} + o(x^3)}{x^3} = \frac{1}{6}`}</MD>
+              <Step key="2" title="Cách 2: tính hệ số trực tiếp">
+                <T>{String.raw`$\left(\frac{1}{1 + x}\right)^{(k)} = \frac{(-1)^k k!}{(1 + x)^{k+1}}$, nên $\frac{f^{(k)}(-2)}{k!} = \frac{(-1)^k}{(-1)^{k+1}} = -1$ với mọi $k$.`}</T>
               </Step>,
             ]}
-            answer="$\frac{1}{6}$"
+            answer="$f(x) = -\left[1 + (x + 2) + \dots + (x + 2)^5\right] + o\big((x + 2)^5\big)$"
           />
           <Box kind="tip">
             <T>{String.raw`Khi tương đương VCB bị triệt tiêu (hiệu hai VCB cùng bậc), hãy khai triển Maclaurin đến bậc bằng bậc của mẫu.`}</T>
@@ -165,9 +184,9 @@ export const chuong3: LectureChapter = {
     {
       id: "lopital",
       part: 1,
-      kicker: `Mục 3.6 · ${SRC} tr. 64–74`,
+      kicker: `Mục 3.5.4 · ${SRC} tr. 64–74`,
       title: "Quy tắc L'Hôpital",
-      navTitle: "3.6 L'Hôpital",
+      navTitle: "3.5.4 L'Hôpital",
       body: (
         <>
           <Box kind="theorem" title="Quy tắc L'Hôpital" source={`${SRC} · tr. 64–67`}>
@@ -176,8 +195,22 @@ export const chuong3: LectureChapter = {
             <T>{String.raw`Dạng $0 \cdot \infty$, $\infty - \infty$: biến đổi về thương. Dạng $1^\infty$, $0^0$, $\infty^0$: lấy logarit, $\lim u^v = e^{\lim v \ln u}$.`}</T>
           </Box>
           <Example
-            title="Dạng $0^0$"
-            source={`${SRC} · tr. 70–72 (dạng bài)`}
+            title="Dạng $\frac{0}{0}$"
+            source={`${SRC} · tr. 68 (Ví dụ 24)`}
+            problem={<T>{String.raw`Tìm $\displaystyle\lim_{x \to \pi/2} \frac{\cos x}{2x - \pi}$.`}</T>}
+            steps={[
+              <Step key="1" title="Kiểm tra dạng">
+                <T>{String.raw`Tại $x = \frac{\pi}{2}$ tử và mẫu đều bằng $0$.`}</T>
+              </Step>,
+              <Step key="2" title="Đạo hàm tử và mẫu">
+                <MD>{String.raw`\lim_{x \to \pi/2} \frac{(\cos x)'}{(2x - \pi)'} = \lim_{x \to \pi/2} \frac{-\sin x}{2} = -\frac{1}{2}`}</MD>
+              </Step>,
+            ]}
+            answer="$-\frac{1}{2}$"
+          />
+          <Example
+            title="Dạng $0^0$\"
+            source="Ví dụ minh họa"
             problem={<T>{String.raw`Tính $\displaystyle\lim_{x \to 0^+} x^{x}$.`}</T>}
             steps={[
               <Step key="1" title="Lấy logarit">
@@ -201,9 +234,9 @@ export const chuong3: LectureChapter = {
     {
       id: "cuc-tri",
       part: 1,
-      kicker: `Mục 3.7 · ${SRC} tr. 75–92`,
+      kicker: `Mục 3.6–3.7 · ${SRC} tr. 75–92`,
       title: "Đơn điệu, cực trị, giá trị lớn nhất và nhỏ nhất",
-      navTitle: "3.7 Cực trị",
+      navTitle: "3.6–3.7 Khảo sát, GTLN, GTNN",
       body: (
         <>
           <Box kind="theorem" title="Đơn điệu và cực trị" source={`${SRC} · tr. 75–86`}>

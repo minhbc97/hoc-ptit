@@ -5,9 +5,9 @@ import { Quiz } from "@/components/lecture/quiz";
 import type { LectureChapter } from "../types";
 
 /**
- * Chương I theo slide giảng viên `Chuong 1.pdf` (65 trang).
- * Chuyển từ bài giảng tương tác 04_Bai_Hoc_Cung_Thay/Chuong_1_Bai_Giang_Tuong_Tac.html,
- * giữ nguyên số trang slide ghi trong bản đó. Phần II dùng đề mẫu cuối kỳ mã 102.
+ * Chương I theo slide giảng viên `Chuong 1.pdf` (65 trang), đối chiếu từng trang.
+ * Ví dụ ghi số trang là ví dụ có trên slide; "Ví dụ minh họa" là ví dụ tự soạn thêm.
+ * Phần II dùng đề mẫu cuối kỳ mã 102.
  */
 const SRC = "Chuong 1.pdf";
 
@@ -15,7 +15,7 @@ export const chuong1: LectureChapter = {
   subject: "giai-tich-1",
   slug: "chuong-1",
   number: 1,
-  title: "Các tập số, số phức, dãy số",
+  title: "Các tập số, dãy số, hàm số",
   sections: [
     {
       id: "so-thuc",
@@ -37,7 +37,7 @@ export const chuong1: LectureChapter = {
             ]}
           />
           <MD>{String.raw`\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}`}</MD>
-          <Box kind="def" title="Chặn trên, $\sup X$ và $\max X$" source={`${SRC} · tr. 9–12`}>
+          <Box kind="def" title="Chặn trên, $\sup X$ và $\max X$" source={`${SRC} · tr. 9–10`}>
             <T>{String.raw`Cho $X \subset \mathbb{R}$ khác rỗng.`}</T>
             <UL
               items={[
@@ -47,8 +47,11 @@ export const chuong1: LectureChapter = {
                 String.raw`Tương tự cho chặn dưới, $\inf X$ và $\min X$.`,
               ]}
             />
+            <T>{String.raw`Slide tr. 9 dùng cách viết với $\varepsilon$, rất tiện khi chứng minh:`}</T>
+            <MD>{String.raw`p = \sup X \iff \begin{cases} \forall x \in X: x \le p \\ \forall \varepsilon > 0,\ \exists x_0 \in X: p - \varepsilon < x_0 \end{cases}`}</MD>
+            <T>{String.raw`Dòng thứ hai nói: lùi khỏi $p$ một chút bất kỳ là đã gặp phần tử của $X$, nên không có chặn trên nào nhỏ hơn $p$.`}</T>
           </Box>
-          <Box kind="tip" title="Ví dụ ngay" source={`${SRC} · tr. 12`}>
+          <Box kind="tip" title="Ví dụ minh họa">
             <UL
               items={[
                 String.raw`$X = [1, 3]$: $\sup X = 3$, và vì $3 \in X$ nên $\max X = 3$. Tương tự $\inf X = \min X = 1$.`,
@@ -92,7 +95,7 @@ export const chuong1: LectureChapter = {
           </Box>
           <Example
             title="Tính toán số phức và giải phương trình bậc hai"
-            source={`${SRC} · tr. 18–19`}
+            source={`${SRC} · tr. 18–19 (Ví dụ 1.2, 1.5)`}
             problem={
               <>
                 <T>{String.raw`a) Rút gọn $A = \dfrac{-5 + 5i}{4 - 3i}$ và $B = \dfrac{i + i^2 + i^3 + i^4 + i^5}{1 + i}$.`}</T>
@@ -137,7 +140,7 @@ export const chuong1: LectureChapter = {
           </Box>
           <Example
             title="Dùng Moivre tính $(1 + i)^8$"
-            source={`${SRC} · tr. 26`}
+            source={`${SRC} · tr. 26 (Ví dụ 1.8)`}
             problem={<T>{String.raw`Tính $(1 + i)^8$.`}</T>}
             steps={[
               <Step key="1" title="Đổi sang dạng lượng giác">
@@ -152,7 +155,7 @@ export const chuong1: LectureChapter = {
           />
           <Example
             title="Bốn căn bậc bốn của $1 + i$"
-            source={`${SRC} · tr. 33`}
+            source={`${SRC} · tr. 33 (Ví dụ 1.11)`}
             problem={<T>{String.raw`Tìm tất cả các giá trị của $\sqrt[4]{1 + i}$.`}</T>}
             steps={[
               <Step key="1" title="Dạng lượng giác">
@@ -194,7 +197,7 @@ export const chuong1: LectureChapter = {
           </Box>
           <Example
             title="Chứng minh $\lim \frac{1}{n} = 0$ bằng định nghĩa"
-            source={`${SRC} · tr. 36`}
+            source={`${SRC} · tr. 38 (Ví dụ 1.13)`}
             problem={<T>{String.raw`Chứng minh $\lim_{n\to\infty} \dfrac{1}{n} = 0$.`}</T>}
             steps={[
               <Step key="1" title="Viết điều cần có">
@@ -239,7 +242,7 @@ export const chuong1: LectureChapter = {
           <Box kind="formula" title="Vô cùng bé nhân bị chặn bằng 0">
             <MD>{String.raw`\lim_{n\to\infty} u_n = 0 \ \text{ và } \ |v_n| \le M \implies \lim_{n\to\infty} u_n v_n = 0`}</MD>
           </Box>
-          <Box kind="formula" title="Nguyên lý kẹp và các giới hạn chuẩn" source={`${SRC} · tr. 65`}>
+          <Box kind="formula" title="Nguyên lý kẹp và các giới hạn cần nhớ" source={`${SRC} · tr. 42–45, 65`}>
             <T>{String.raw`**Kẹp**: nếu $u_n \le v_n \le w_n$ với mọi $n > n_0$ và $\lim u_n = \lim w_n = a$ thì $\lim v_n = a$.`}</T>
             <MD>{String.raw`\lim_{n\to\infty} a^n = 0 \ (|a| < 1), \qquad \lim_{n\to\infty} \sqrt[n]{a} = 1 \ (a > 0), \qquad \lim_{n\to\infty} \sqrt[n]{n} = 1`}</MD>
             <MD>{String.raw`\lim_{n\to\infty} \frac{a^n}{n^\alpha} = +\infty \ (a > 1), \qquad \lim_{n\to\infty} \frac{a^n}{n!} = 0 \ (\forall a)`}</MD>
@@ -247,7 +250,7 @@ export const chuong1: LectureChapter = {
           </Box>
           <Example
             title="Áp dụng nguyên lý kẹp"
-            source={`${SRC} · tr. 43`}
+            source={`${SRC} · tr. 43 (Ví dụ 1.14)`}
             problem={
               <>
                 <T>{String.raw`a) $\displaystyle\lim_{n\to\infty} \frac{\arctan n^2}{n}$`}</T>
@@ -281,19 +284,20 @@ export const chuong1: LectureChapter = {
       navTitle: "1.3.3 Weierstrass, số e",
       body: (
         <>
-          <Box kind="theorem" title="Weierstrass và dãy kề nhau" source={`${SRC} · ĐL 1.2–1.4`}>
+          <Box kind="theorem" title="Weierstrass và dãy kề nhau" source={`${SRC} · tr. 46–54`}>
             <UL
               items={[
                 String.raw`Dãy **tăng** hội tụ khi và chỉ khi bị chặn trên, khi đó $\lim u_n = \sup u_n$. Không bị chặn trên thì $u_n \to +\infty$.`,
                 String.raw`Dãy **giảm** hội tụ khi và chỉ khi bị chặn dưới, khi đó $\lim u_n = \inf u_n$. Không bị chặn dưới thì $u_n \to -\infty$.`,
-                String.raw`**Dãy kề nhau**: $\{u_n\}$ tăng, $\{v_n\}$ giảm và $\lim(v_n - u_n) = 0$ thì hai dãy cùng hội tụ về một số $l$ với $u_n \le l \le v_n$.`,
-                String.raw`**Số $e$** (VD 1.20): $e_n = \left(1 + \frac{1}{n}\right)^n$ tăng và bị chặn trên bởi $3$, nên hội tụ; giới hạn đó là $e \approx 2{,}71828$.`,
+                String.raw`**Dãy kề nhau**: $\{u_n\}$ tăng, $\{v_n\}$ giảm và $\lim(v_n - u_n) = 0$ thì hai dãy cùng hội tụ về một số $l$ với $u_n \le l \le v_n$ (ĐL 1.4, tr. 54).`,
+                String.raw`**Định lý Stolz** (Ví dụ 1.21, tr. 52): $\{v_n\}$ giảm ngặt, $\lim u_n = \lim v_n = 0$ và $\lim \frac{u_{n+1} - u_n}{v_{n+1} - v_n} = l$ thì $\lim \frac{u_n}{v_n} = l$.`,
+                String.raw`**Số $e$** (Ví dụ 1.20, tr. 49–51): $e_n = \left(1 + \frac{1}{n}\right)^n$ tăng và bị chặn trên bởi $3$, nên hội tụ; giới hạn đó là $e \approx 2{,}71828$.`,
               ]}
             />
           </Box>
           <Example
             title="Giới hạn của dãy truy hồi"
-            source={`${SRC} · tr. 48`}
+            source={`${SRC} · tr. 48 (Ví dụ 1.19)`}
             problem={<T>{String.raw`Tìm giới hạn của dãy $x_n = \dfrac{5 + x_{n-1}^2}{2x_{n-1}}$ với $x_1 > 5$.`}</T>}
             steps={[
               <Step key="1" title="Bị chặn dưới bởi $\sqrt{5}$">
@@ -313,24 +317,26 @@ export const chuong1: LectureChapter = {
             answer="$\lim x_n = \sqrt{5}$"
           />
           <Example
-            title="Khử dạng $1^\infty$ bằng số $e$"
-            source="Ví dụ minh họa"
-            problem={
-              <>
-                <T>{String.raw`Với $(A_n)^{B_n}$ mà $A_n \to 1$, $B_n \to \infty$: đặt $u_n = A_n - 1 \to 0$, khi đó giới hạn bằng $e^{\lim u_n B_n}$.`}</T>
-                <T>{String.raw`Tính a) $\displaystyle\lim_{n\to\infty}\left(1 - \frac{3}{n}\right)^{2n}$ và b) $\displaystyle\lim_{n\to\infty}\left(\frac{2n + 5}{2n + 1}\right)^{n + 4}$.`}</T>
-              </>
-            }
+            title="Dãy truy hồi: xét riêng chỉ số chẵn và lẻ"
+            source={`${SRC} · tr. 58 (Ví dụ 1.24)`}
+            problem={<T>{String.raw`Cho $u_0 = 1$, $u_{n+1} = \dfrac{3}{u_n} + 2$ với mọi $n \in \mathbb{N}$. Chứng minh $\lim u_n = 3$.`}</T>}
             steps={[
-              <Step key="1" title="Câu a">
-                <T>{String.raw`$u_n = -\frac{3}{n}$, $B_n = 2n$, nên $u_n B_n = -6$. Kết quả $e^{-6}$.`}</T>
+              <Step key="1" title="Đoán giới hạn">
+                <T>{String.raw`Quy nạp được $u_n > 0$. Nếu $\lim u_n = l$ thì $l = \frac{3}{l} + 2 \iff l^2 - 2l - 3 = 0 \iff l = 3$ hoặc $l = -1$ (loại vì $l \ge 0$).`}</T>
               </Step>,
-              <Step key="2" title="Câu b">
-                <T>{String.raw`$u_n = \frac{2n + 5}{2n + 1} - 1 = \frac{4}{2n + 1}$, nhân với $B_n = n + 4$:`}</T>
-                <MD>{String.raw`\lim_{n\to\infty} \frac{4(n + 4)}{2n + 1} = 2 \implies \lim_{n\to\infty}\left(\frac{2n + 5}{2n + 1}\right)^{n + 4} = e^2`}</MD>
+              <Step key="2" title="Dãy không đơn điệu, nên nhảy hai bước">
+                <T>{String.raw`$u_0 = 1$, $u_1 = 5$, $u_2 = 2{,}6$: dãy lên xuống xen kẽ. Tính $u_{n+2}$ theo $u_n$:`}</T>
+                <MD>{String.raw`u_{n+2} = \frac{3}{u_{n+1}} + 2 = \frac{3u_n}{2u_n + 3} + 2`}</MD>
+                <MD>{String.raw`u_{n+2} - u_n = \frac{2(u_n + 1)(3 - u_n)}{2u_n + 3} \ (*), \qquad u_{n+2} - 3 = \frac{u_n - 3}{2u_n + 3} \ (**)`}</MD>
+              </Step>,
+              <Step key="3" title="Dãy chỉ số chẵn">
+                <T>{String.raw`$u_0 = 1 < 3$; theo $(**)$, $u_n - 3$ và $u_{n+2} - 3$ cùng dấu, nên mọi $u_{2n} < 3$. Theo $(*)$ thì $u_{2n+2} > u_{2n}$. Dãy chẵn tăng, bị chặn trên bởi $3$.`}</T>
+              </Step>,
+              <Step key="4" title="Dãy chỉ số lẻ và kết luận">
+                <T>{String.raw`$u_1 = 5 > 3$, tương tự mọi $u_{2n+1} > 3$ và dãy lẻ giảm. Cả hai dãy con đều hội tụ (Weierstrass), và giới hạn của mỗi dãy thỏa $l = \frac{3l}{2l + 3} + 2$, tức $l = 3$. Hai dãy con chẵn, lẻ cùng về $3$ nên $\lim u_n = 3$.`}</T>
               </Step>,
             ]}
-            answer="a) $e^{-6}$; b) $e^{2}$"
+            answer="$\lim u_n = 3$"
           />
         </>
       ),
@@ -367,7 +373,7 @@ export const chuong1: LectureChapter = {
           </Box>
           <Example
             title="Dãy con chẵn lẻ và tiêu chuẩn Cauchy"
-            source={`${SRC} · tr. 57, 61`}
+            source={`${SRC} · tr. 57, 61 (Ví dụ 1.23, 1.25)`}
             problem={
               <>
                 <T>{String.raw`a) Cho $0 \le u_{n+m} \le \dfrac{n + m}{nm}$ với mọi $n, m \ge 1$. Chứng minh $\lim u_n = 0$.`}</T>
@@ -391,32 +397,6 @@ export const chuong1: LectureChapter = {
               </Step>,
             ]}
           />
-        </>
-      ),
-    },
-    {
-      id: "ky-thuat",
-      part: 1,
-      kicker: "Tổng hợp từ mục 1.3",
-      title: "Ba kỹ thuật tính giới hạn dãy hay dùng",
-      navTitle: "Kỹ thuật tính giới hạn",
-      body: (
-        <>
-          <h2>1. Phân thức và nhân liên hợp</h2>
-          <T>{String.raw`Dạng $\frac{\infty}{\infty}$: chia tử và mẫu cho lũy thừa cao nhất của $n$.`}</T>
-          <MD>{String.raw`\lim_{n\to\infty} \frac{4n^3 - 5n + 1}{2n^3 + 7n^2} = \lim_{n\to\infty} \frac{4 - 5/n^2 + 1/n^3}{2 + 7/n} = 2`}</MD>
-          <T>{String.raw`Dạng $\infty - \infty$ có căn: nhân liên hợp $\sqrt{A} - \sqrt{B} = \frac{A - B}{\sqrt{A} + \sqrt{B}}$.`}</T>
-          <MD>{String.raw`\lim_{n\to\infty}\left(\sqrt{n^2 + 4n} - n\right) = \lim_{n\to\infty} \frac{4n}{\sqrt{n^2 + 4n} + n} = \frac{4}{1 + 1} = 2`}</MD>
-          <h2>2. Tổng cấp số</h2>
-          <MD>{String.raw`\text{Cấp số cộng: } S_n = \frac{n(u_1 + u_n)}{2}, \qquad 1 + q + \dots + q^n = \frac{1 - q^{n+1}}{1 - q} \ (q \ne 1)`}</MD>
-          <h2>3. Vô cùng bé tương đương khi $u_n \to 0$</h2>
-          <Box kind="formula" title="Bảng thay tương đương">
-            <MD>{String.raw`\begin{aligned} e^{u_n} - 1 &\sim u_n & \ln(1 + u_n) &\sim u_n \\ \sin u_n,\ \tan u_n,\ \arctan u_n &\sim u_n & 1 - \cos u_n &\sim \tfrac{u_n^2}{2} \\ (1 + u_n)^\alpha - 1 &\sim \alpha u_n \end{aligned}`}</MD>
-            <T>{String.raw`Ví dụ: $1 - \cos\frac{2}{n} \sim \frac{(2/n)^2}{2} = \frac{2}{n^2}$; $\sqrt{1 + \frac{4}{n}} - 1 \sim \frac{1}{2} \cdot \frac{4}{n} = \frac{2}{n}$.`}</T>
-          </Box>
-          <Box kind="trap">
-            <T>{String.raw`Chỉ thay tương đương trong **tích và thương**. Không thay vào tổng hoặc hiệu khi các số hạng có thể triệt tiêu nhau.`}</T>
-          </Box>
         </>
       ),
     },
@@ -530,7 +510,7 @@ export const chuong1: LectureChapter = {
           />
           <Example
             title="Câu 8 · tham số $\alpha$ và vô cùng bé tương đương"
-            source="Đề 102 · áp dụng VCB tương đương"
+            source="Đề 102 · VCB tương đương (Chương II, tr. 55–59)"
             problem={<T>{String.raw`Cho $u_n = n^\alpha\left(e^{1/n^2} - 1\right)$. Với giá trị nào của $\alpha$ thì dãy hội tụ?`}</T>}
             steps={[
               <Step key="1" title="Thay tương đương trong tích">
