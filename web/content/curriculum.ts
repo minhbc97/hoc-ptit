@@ -75,6 +75,15 @@ export const curriculum: Semester[] = [
         status: "dang-hoc",
         official: `${N1K1}/04_Dai_So`,
         refs: [`${SV}/Đại số`, `${GH}/Năm 1/Đại số`],
+        // Tên chương theo slide giảng viên (02_Slide_Bai_Giang/daiso1–6, Dai_so_Chuong_*.pdf)
+        chapters: [
+          { slug: "chuong-1", number: 1, title: "Lôgích mệnh đề, tập hợp, ánh xạ và đại số Boole" },
+          { slug: "chuong-2", number: 2, title: "Không gian véc tơ" },
+          { slug: "chuong-3", number: 3, title: "Ma trận và định thức" },
+          { slug: "chuong-4", number: 4, title: "Hệ phương trình tuyến tính" },
+          { slug: "chuong-5", number: 5, title: "Ánh xạ tuyến tính và chéo hóa" },
+          { slug: "chuong-6", number: 6, title: "Dạng toàn phương và không gian Euclide" },
+        ],
       },
       {
         slug: "giai-tich-1",
