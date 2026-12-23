@@ -19,18 +19,20 @@ export function MD({ children }: { children: string }) {
 
 /**
  * Chữ có công thức xen giữa: `$...$` là công thức trong dòng, `$$...$$` là công thức
- * riêng dòng, `**...**` là chữ đậm. Viết nội dung bằng String.raw để giữ dấu \.
+ * riêng dòng, `**...**` là chữ đậm, `` `...` `` là code (công thức Excel, phím tắt).
+ * Code được khớp trước nên dấu $ bên trong (như $C$3) không bị hiểu là công thức. Viết nội dung bằng String.raw để giữ dấu \.
  */
 export function rich(text: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$|\*\*(.+?)\*\*/g;
+  const re = /`([^`]+)`|\$\$([\s\S]+?)\$\$|\$([^$]+?)\$|\*\*(.+?)\*\*/g;
   let last = 0;
   let k = 0;
   for (let m = re.exec(text); m; m = re.exec(text)) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] !== undefined) out.push(<MD key={k++}>{m[1].trim()}</MD>);
-    else if (m[2] !== undefined) out.push(<M key={k++}>{m[2]}</M>);
-    else out.push(<strong key={k++}>{rich(m[3])}</strong>);
+    if (m[1] !== undefined) out.push(<code key={k++} className="ic">{m[1]}</code>);
+    else if (m[2] !== undefined) out.push(<MD key={k++}>{m[2].trim()}</MD>);
+    else if (m[3] !== undefined) out.push(<M key={k++}>{m[3]}</M>);
+    else out.push(<strong key={k++}>{rich(m[4])}</strong>);
     last = re.lastIndex;
   }
   if (last < text.length) out.push(text.slice(last));

@@ -67,7 +67,21 @@ export const curriculum: Semester[] = [
     term: 1,
     subjects: [
       { slug: "nhap-mon-elearning", name: "Nhập môn E-learning", status: "da-xong", official: `${N1K1}/01_Nhap_Mon_ELearning` },
-      { slug: "tin-hoc-co-so-1", name: "Tin học cơ sở 1", status: "da-xong", official: `${N1K1}/02_Tin_Hoc_Co_So_1` },
+      {
+        slug: "tin-hoc-co-so-1",
+        name: "Tin học cơ sở 1",
+        status: "da-xong",
+        official: `${N1K1}/02_Tin_Hoc_Co_So_1`,
+        // Tên chương theo 6 bộ slide của ThS. Trương Thị Tú Oanh (Trung tâm Thí nghiệm Thực hành)
+        chapters: [
+          { slug: "chuong-1", number: 1, title: "Tổng quan về máy tính và các khái niệm" },
+          { slug: "chuong-2", number: 2, title: "Hệ điều hành Windows" },
+          { slug: "chuong-3", number: 3, title: "Các thành phần chung MS Office" },
+          { slug: "chuong-4", number: 4, title: "Soạn thảo văn bản MS Word" },
+          { slug: "chuong-5", number: 5, title: "Bảng tính MS Excel" },
+          { slug: "chuong-6", number: 6, title: "Trình chiếu MS PowerPoint" },
+        ],
+      },
       {
         slug: "vat-ly-1",
         name: "Vật lý 1",

@@ -44,6 +44,7 @@ a { color: inherit; }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-xs); }
 ::selection { background: var(--butter); color: var(--fg); }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ic { font-family: var(--font-mono); font-size: 0.9em; padding: 0.05em 0.35em; border-radius: 4px; background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 .muted { color: var(--fg-3); }
 .soft { color: var(--fg-2); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
