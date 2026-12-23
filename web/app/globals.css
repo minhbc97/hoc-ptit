@@ -273,15 +273,15 @@ tr:has(.subj-link:focus-visible) { box-shadow: inset 0 0 0 3px var(--ink); }
 .example-head .mono { font-size: var(--text-xs); align-self: center; }
 .example-problem { padding: var(--sp-4) var(--sp-5) 0; display: grid; gap: var(--sp-3); }
 .steps { list-style: none; margin: 0; padding: var(--sp-3) var(--sp-5) var(--sp-2); counter-reset: st; }
-.steps li { position: relative; padding: 0 0 var(--sp-4) 44px; counter-increment: st; display: grid; gap: var(--sp-2);
+.steps > li { position: relative; padding: 0 0 var(--sp-4) 44px; counter-increment: st; display: grid; gap: var(--sp-2);
   transition: opacity var(--dur-slow) var(--ease); }
-.steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+.steps > li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center; border: var(--bw-sm) solid var(--line); background: var(--surface); font: 700 var(--text-sm) / 1 var(--font-ui); }
-.steps li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: var(--line); opacity: .3; }
-.steps li:last-child::after { display: none; }
-.steps li[data-state="hidden"] { opacity: .12; filter: blur(3px); user-select: none; pointer-events: none; }
-.steps li[data-state="current"]::before { background: var(--butter); }
-.steps li[data-final][data-state="current"]::before, .steps li[data-final][data-state="done"]::before { background: var(--mint); }
+.steps > li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: var(--line); opacity: .3; }
+.steps > li:last-child::after { display: none; }
+.steps > li[data-state="hidden"] { opacity: .12; filter: blur(3px); user-select: none; pointer-events: none; }
+.steps > li[data-state="current"]::before { background: var(--butter); }
+.steps > li[data-final][data-state="current"]::before, .steps > li[data-final][data-state="done"]::before { background: var(--mint); }
 .step-title { font-weight: 800; }
 .final-ans { justify-self: start; padding: 4px var(--sp-3); border: var(--bw-sm) solid var(--line); border-radius: 999px; background: var(--mint); font-weight: 800; }
 .step-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: var(--bw-sm) solid var(--line); }
@@ -323,7 +323,7 @@ tr:has(.subj-link:focus-visible) { box-shadow: inset 0 0 0 3px var(--ink); }
 }
 @media (max-width: 640px) {
   .example-head, .example-problem, .steps, .step-ctrl { padding-left: var(--sp-3); padding-right: var(--sp-3); }
-  .steps li { padding-left: 38px; }
+  .steps > li { padding-left: 38px; }
   .box, .quiz-item { padding: var(--sp-3); }
   .lec-nav .btn-primary { flex: 1; justify-content: space-between; }
 }
