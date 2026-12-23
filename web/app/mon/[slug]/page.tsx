@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeftIcon, DownloadIcon, ExternalLinkIcon, FileTextIcon, VideoIcon } from "@radix-ui/react-icons";
 import { STATUS_LABEL, allSubjects, findSubject } from "@/content/curriculum";
-import { DOCSPTIT_DIR, DOCSPTIT_URL, DRIVE } from "@/content/downloads";
+import { DOCSPTIT_DIR, DOCSPTIT_URL, DRIVE, DRIVE_ROOT } from "@/content/downloads";
 import { LECTURES } from "@/content/lectures";
 import { semesterHref } from "@/components/library";
 import { formatSize, getDocsIndex, getSubjectDocs } from "@/lib/docs";
@@ -85,13 +85,9 @@ function DocColumn({ title, files, scanned, drive }: { title: string; files: Doc
     <div className="card section-card">
       <div className="docs-head">
         <h2>{title}</h2>
-        {drive ? (
-          <a className="btn btn-primary btn-sm" href={drive} target="_blank" rel="noreferrer">
-            <DownloadIcon /> Tải trên Drive
-          </a>
-        ) : (
-          <span className="tag tag-local">Chỉ trên máy</span>
-        )}
+        <a className="btn btn-primary btn-sm" href={drive ?? DRIVE_ROOT} target="_blank" rel="noreferrer">
+          <DownloadIcon /> {drive ? "Tải trên Drive" : "Mở kho Drive"}
+        </a>
       </div>
       {fromDocsPtit && (
         <p className="soft docs-src">
