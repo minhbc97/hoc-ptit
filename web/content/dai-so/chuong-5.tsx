@@ -26,7 +26,7 @@ export const ds5: LectureChapter = {
       body: (
         <>
           <Box kind="teacher">
-            <T>{String.raw`Chương 5 nối chương 1 (ánh xạ) với chương 2–3 (không gian véc tơ, ma trận): mỗi ánh xạ tuyến tính chính là một ma trận. Đề 101 có 8 câu (2, 16, 17, 20, 21, 27, 34, 36), nhiều nhất cùng chương 3.`}</T>
+            <T>{String.raw`Chương 5 nối chương 1 (ánh xạ) với chương 2–3 (không gian véc tơ, ma trận): mỗi ánh xạ tuyến tính chính là một ma trận. Đề 101 có 8 câu (2, 16, 17, 20, 21, 27, 34, 36), chỉ sau chương 3 (9 câu).`}</T>
           </Box>
           <Box kind="def" title="Định nghĩa" source={`${SRC} · tr. 4`}>
             <T>{String.raw`$f: V \to W$ là **tuyến tính** nếu với mọi $u, v \in V$, $\alpha \in \mathbb{R}$:`}</T>

@@ -72,6 +72,7 @@ export const ds6: LectureChapter = {
           <Box kind="formula" title="Jacobi" source={`${SRC} · tr. 80–83`}>
             <T>{String.raw`$D_k$ là định thức con góc trái cấp $k$ ($D_0 = 1$). Nếu mọi $D_k \neq 0$ thì có dạng chính tắc (theo chuẩn hóa của giáo trình)`}</T>
             <MD>{String.raw`Q = \frac{D_0}{D_1}y_1^2 + \frac{D_1}{D_2}y_2^2 + \dots + \frac{D_{n-1}}{D_n}y_n^2`}</MD>
+            <T>{String.raw`Nhiều sách viết hệ số là $\frac{D_k}{D_{k-1}}$ (chỉ khác cách chọn tỷ lệ biến). Hai cách cho hệ số **cùng dấu**, nên kết luận về $p$, $q$ và xác định dương/âm không đổi.`}</T>
           </Box>
           <Box kind="theorem" title="Luật quán tính và tiêu chuẩn Sylvester" source={`${SRC} · tr. 90–92`}>
             <UL
@@ -233,7 +234,7 @@ export const ds6: LectureChapter = {
             from="áp dụng 6.3"
             stem={String.raw`Trong $\mathbb{R}^3$, xét cơ sở trực giao $B = \{u_1 = (1, 1, 1),\ u_2 = (1, -1, 0),\ u_3 = (1, 1, -2)\}$. Tọa độ của $u = (a, b, c)$ là $(x, y, z)$. Khẳng định nào đúng?`}
             opts={["$x = a$", String.raw`$x = \frac{a + b + c}{\sqrt{3}}$`, "$x = a + b + c$", String.raw`$x = \frac{a + b + c}{3}$`]}
-            steps={[["Chia cho **bình phương** chuẩn", String.raw`$x = \frac{\langle u, u_1\rangle}{\|u_1\|^2} = \frac{a + b + c}{3}$. Chia cho $\|u_1\| = \sqrt{3}$ (phương án B) chỉ đúng khi đã chuẩn hóa $u_1$, và khi đó tọa độ là theo $e_1$ chứ không theo $u_1$.`]]}
+            steps={[["Chia cho **bình phương** chuẩn", String.raw`$x = \frac{\langle u, u_1\rangle}{\|u_1\|^2} = \frac{a + b + c}{3}$. Phương án B, $\frac{a + b + c}{\sqrt{3}}$, là tọa độ theo véc tơ **đã chuẩn hóa** $e_1 = u_1/\sqrt{3}$. Đề hỏi theo $u_1$ chưa chuẩn hóa nên phải chia cho $\|u_1\|^2 = 3$.`]]}
             answer="Chọn D"
           />
           <ExamQ
