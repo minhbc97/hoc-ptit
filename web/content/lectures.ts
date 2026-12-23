@@ -29,9 +29,12 @@ import { th3 } from "./tin-hoc-co-so-1/chuong-3";
 import { th4 } from "./tin-hoc-co-so-1/chuong-4";
 import { th5 } from "./tin-hoc-co-so-1/chuong-5";
 import { th6 } from "./tin-hoc-co-so-1/chuong-6";
+import { kt1 } from "./ky-nang-thuyet-trinh/chuong-1";
+import { kt2 } from "./ky-nang-thuyet-trinh/chuong-2";
+import { kt3 } from "./ky-nang-thuyet-trinh/chuong-3";
 
 /** Các chương đã có bài giảng trên web. Thêm chương mới vào đây khi soạn xong. */
-const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5, ds1, ds2, ds3, ds4, ds5, ds6, vl1, vl2, vl3, vl4, vl5, vl6, vl7, vl8, vl9, vl10, vl11, vl12, vl13, th1, th2, th3, th4, th5, th6];
+const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5, ds1, ds2, ds3, ds4, ds5, ds6, vl1, vl2, vl3, vl4, vl5, vl6, vl7, vl8, vl9, vl10, vl11, vl12, vl13, th1, th2, th3, th4, th5, th6, kt1, kt2, kt3];
 
 export const LECTURES: Record<string, string[]> = CHAPTERS.reduce<Record<string, string[]>>((acc, c) => {
   (acc[c.subject] ??= []).push(c.slug);

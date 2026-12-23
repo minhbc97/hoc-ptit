@@ -136,7 +136,18 @@ export const curriculum: Semester[] = [
           { slug: "chuong-5", number: 5, title: "Lý thuyết chuỗi" },
         ],
       },
-      { slug: "ky-nang-thuyet-trinh", name: "Kỹ năng thuyết trình", status: "da-xong", official: `${N1K1}/06_Ki_Nang_Thuyet_Trinh` },
+      {
+        slug: "ky-nang-thuyet-trinh",
+        name: "Kỹ năng thuyết trình",
+        status: "da-xong",
+        official: `${N1K1}/06_Ki_Nang_Thuyet_Trinh`,
+        // Tên chương theo giáo trình SKD1101 của ThS. Trần Thanh Mai (hiệu chỉnh 12/2024)
+        chapters: [
+          { slug: "chuong-1", number: 1, title: "Tổng quan về thuyết trình" },
+          { slug: "chuong-2", number: 2, title: "Chuẩn bị bài thuyết trình" },
+          { slug: "chuong-3", number: 3, title: "Thực hiện bài thuyết trình" },
+        ],
+      },
       {
         slug: "triet-hoc-mac-lenin",
         name: "Triết học Mác–Lênin",
