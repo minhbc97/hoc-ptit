@@ -4,7 +4,7 @@ import { PREFS_SCRIPT } from "@/lib/prefs";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Học PTIT", template: "%s · Học PTIT" },
+  title: { default: "PTIT Notes", template: "%s · PTIT Notes" },
   description: "Trang học riêng: thư viện tài liệu, bài giảng tương tác, mini-game và thi thử theo chương trình CNTT PTIT hệ từ xa.",
 };
 

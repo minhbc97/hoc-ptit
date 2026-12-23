@@ -29,9 +29,9 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar-in">
-      <Link href="/" className="brand" aria-label="Học PTIT, về Thư viện">
+      <Link href="/" className="brand" aria-label="PTIT Notes, về Thư viện">
         <span className="brand-mark" aria-hidden="true"><ReaderIcon /></span>
-        <b>Học PTIT</b>
+        <b>PTIT Notes</b>
       </Link>
 
       <nav aria-label="Khu vực" className="topnav">
