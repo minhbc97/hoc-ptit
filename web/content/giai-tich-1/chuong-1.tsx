@@ -114,6 +114,7 @@ export const chuong1: LectureChapter = {
               <Step key="3" title="Câu b">
                 <T>{String.raw`Tách bình phương đủ và viết $9 = -(3i)^2$:`}</T>
                 <MD>{String.raw`z^2 + 2z + 10 = (z + 1)^2 + 9 = (z + 1)^2 - (3i)^2 = (z + 1 - 3i)(z + 1 + 3i)`}</MD>
+                <T>{String.raw`Cho từng thừa số bằng $0$: $z = -1 + 3i$ hoặc $z = -1 - 3i$. Kiểm tra nhanh bằng Vi-ét: tổng hai nghiệm $-2$, tích $1 + 9 = 10$.`}</T>
               </Step>,
             ]}
             answer={String.raw`$A = -\frac{7}{5} + \frac{1}{5}i$, $B = \frac{1}{2} + \frac{1}{2}i$; $z = -1 \pm 3i$`}
@@ -175,6 +176,7 @@ export const chuong1: LectureChapter = {
                 <T>{String.raw`Nhân với $i$ là quay $90^\circ$, nên $\omega_1 = i\omega_0$, $\omega_2 = -\omega_0$, $\omega_3 = -i\omega_0$: bốn đỉnh của một hình vuông trên đường tròn bán kính $\sqrt[8]{2}$.`}</T>
               </Step>,
             ]}
+            answer={String.raw`$\omega_k = \sqrt[8]{2}\left[\cos\left(\frac{\pi}{16} + \frac{k\pi}{2}\right) + i\sin\left(\frac{\pi}{16} + \frac{k\pi}{2}\right)\right]$, $k = 0, 1, 2, 3$`}
           />
         </>
       ),
@@ -333,7 +335,7 @@ export const chuong1: LectureChapter = {
                 <T>{String.raw`$u_0 = 1 < 3$; theo $(**)$, $u_n - 3$ và $u_{n+2} - 3$ cùng dấu, nên mọi $u_{2n} < 3$. Theo $(*)$ thì $u_{2n+2} > u_{2n}$. Dãy chẵn tăng, bị chặn trên bởi $3$.`}</T>
               </Step>,
               <Step key="4" title="Dãy chỉ số lẻ và kết luận">
-                <T>{String.raw`$u_1 = 5 > 3$, tương tự mọi $u_{2n+1} > 3$ và dãy lẻ giảm. Cả hai dãy con đều hội tụ (Weierstrass), và giới hạn của mỗi dãy thỏa $l = \frac{3l}{2l + 3} + 2$, tức $l = 3$. Hai dãy con chẵn, lẻ cùng về $3$ nên $\lim u_n = 3$.`}</T>
+                <T>{String.raw`$u_1 = 5 > 3$, tương tự mọi $u_{2n+1} > 3$ và dãy lẻ giảm. Cả hai dãy con đều hội tụ (Weierstrass), và giới hạn của mỗi dãy thỏa $l = \frac{3l}{2l + 3} + 2$, tức $l^2 - 2l - 3 = 0$, nên $l = 3$ (loại $l = -1$ vì $u_n > 0$). Hai dãy con chẵn, lẻ cùng về $3$ nên $\lim u_n = 3$.`}</T>
               </Step>,
             ]}
             answer="$\lim u_n = 3$"
@@ -497,7 +499,19 @@ export const chuong1: LectureChapter = {
           <Example
             title="Câu 5 · hàm bị chặn trong căn"
             source="Đề 102 · áp dụng 1.3.2"
-            problem={<T>{String.raw`Tính $I = \displaystyle\lim_{n\to\infty} \frac{3n + 2}{\sqrt{n^2 + 8\arctan n^4}}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Tính $I = \displaystyle\lim_{n\to\infty} \frac{3n + 2}{\sqrt{n^2 + 8\arctan n^4}}$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. Giới hạn không tồn tại.`,
+                    String.raw`B. $I = 3$`,
+                    String.raw`C. $I = 0$`,
+                    String.raw`D. $I = \frac{3}{2\sqrt{\pi}}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Chia tử và mẫu cho $n$">
                 <MD>{String.raw`I = \lim_{n\to\infty} \frac{3 + \frac{2}{n}}{\sqrt{1 + \frac{8\arctan n^4}{n^2}}}`}</MD>
@@ -511,7 +525,19 @@ export const chuong1: LectureChapter = {
           <Example
             title="Câu 8 · tham số $\alpha$ và vô cùng bé tương đương"
             source="Đề 102 · VCB tương đương (Chương II, tr. 55–59)"
-            problem={<T>{String.raw`Cho $u_n = n^\alpha\left(e^{1/n^2} - 1\right)$. Với giá trị nào của $\alpha$ thì dãy hội tụ?`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Cho $u_n = n^\alpha\left(e^{1/n^2} - 1\right)$. Với giá trị nào của $\alpha$ thì dãy hội tụ?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. Hội tụ khi $\alpha > 3$.`,
+                    String.raw`B. Hội tụ khi và chỉ khi $\alpha \le 1$.`,
+                    String.raw`C. Hội tụ khi $\alpha \le 2$.`,
+                    String.raw`D. Phân kỳ với mọi $\alpha$.`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Thay tương đương trong tích">
                 <T>{String.raw`$\frac{1}{n^2} \to 0$ nên $e^{1/n^2} - 1 \sim \frac{1}{n^2}$, do đó $u_n \sim n^{\alpha - 2}$.`}</T>
@@ -535,6 +561,7 @@ export const chuong1: LectureChapter = {
               <>
                 <T>{String.raw`(I) $1 + 4 + 7 + \dots + (3n - 2) = \dfrac{n(3n - 1)}{2}$`}</T>
                 <T>{String.raw`(II) $1 + \frac{1}{5} + \frac{1}{25} + \dots + \frac{1}{5^n} = \dfrac{5^{n+1} - 1}{4 \cdot 5^{n+1}}$`}</T>
+                <UL items={["A. (I) đúng, (II) sai.", "B. (I) sai, (II) sai.", "C. (I) đúng, (II) đúng.", "D. (I) sai, (II) đúng."]} />
               </>
             }
             steps={[

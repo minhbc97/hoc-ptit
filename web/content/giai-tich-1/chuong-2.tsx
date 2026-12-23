@@ -109,6 +109,7 @@ export const chuong2: LectureChapter = {
                 <T>{String.raw`Hai giới hạn khác nhau, nên theo hệ quả của ĐL 2.2 không tồn tại $\lim_{x\to+\infty} \sin x$. Tương tự với $\cos x$.`}</T>
               </Step>,
             ]}
+            answer={String.raw`Không tồn tại $\lim_{x\to+\infty} \sin x$`}
           />
           <Example
             title="Dùng các giới hạn cơ bản"
@@ -257,7 +258,19 @@ export const chuong2: LectureChapter = {
           <Example
             title="Câu 7 · giới hạn một phía có hàm mũ"
             source="Đề 102 · áp dụng 2.2"
-            problem={<T>{String.raw`Cho $f(x) = \dfrac{2 + 5^{-2/x}}{3 - 4^{-3/x}}$, $x \ne 0$. Tính $\lim_{x \to 0^+} f(x)$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Cho $f(x) = \dfrac{2 + 5^{-2/x}}{3 - 4^{-3/x}}$, $x \ne 0$. Tính $\lim_{x \to 0^+} f(x)$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $-\frac{5}{4}$`,
+                    String.raw`B. Không tồn tại`,
+                    String.raw`C. $-7$`,
+                    String.raw`D. $\frac{2}{3}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Xét các số mũ">
                 <T>{String.raw`$x \to 0^+$ thì $-\frac{2}{x} \to -\infty$ và $-\frac{3}{x} \to -\infty$, nên $5^{-2/x} \to 0$, $4^{-3/x} \to 0$.`}</T>
@@ -271,7 +284,19 @@ export const chuong2: LectureChapter = {
           <Example
             title="Câu 17 · tìm $m$ để liên tục"
             source="Đề 102 · áp dụng 2.3"
-            problem={<T>{String.raw`$f(x) = \dfrac{\ln(1 + 3x) - \ln(1 - 2x)}{\sin 7x}$ khi $0 < |x| < \frac{1}{3}$ và $f(0) = m$. Tìm $m$ để $f$ liên tục tại $0$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`$f(x) = \dfrac{\ln(1 + 3x) - \ln(1 - 2x)}{\sin 7x}$ khi $0 < |x| < \frac{1}{3}$ và $f(0) = m$. Tìm $m$ để $f$ liên tục tại $0$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $m = \frac{1}{7}$`,
+                    String.raw`B. $m = 1$`,
+                    String.raw`C. $m = \frac{1}{12}$`,
+                    String.raw`D. $m = \frac{5}{7}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Tương đương từng số hạng">
                 <T>{String.raw`$\ln(1 + 3x) \sim 3x$, $\ln(1 - 2x) \sim -2x$. Hiệu $3x - (-2x) = 5x \ne 0$ nên không bị triệt tiêu, tử $\sim 5x$. Mẫu $\sin 7x \sim 7x$.`}</T>
@@ -285,10 +310,22 @@ export const chuong2: LectureChapter = {
           <Example
             title="Câu 20 · chẵn lẻ"
             source="Đề 102 · áp dụng 2.1"
-            problem={<T>{String.raw`$f(x) = (x^4 - 2)\cos x$ và $g(x) = \dfrac{x}{x^2 + 3}$. Khẳng định nào đúng?`}</T>}
+            problem={
+              <>
+                <T>{String.raw`$f(x) = (x^4 - 2)\cos x$ và $g(x) = \dfrac{x}{\pi(x^2 + 3)}$. Khẳng định nào đúng?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $f$ lẻ, $g$ chẵn.`,
+                    String.raw`B. $f$ chẵn, $g$ lẻ.`,
+                    String.raw`C. $f$ chẵn, $g$ chẵn.`,
+                    String.raw`D. $f$ lẻ, $g$ lẻ.`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Thay $-x$">
-                <T>{String.raw`$f(-x) = (x^4 - 2)\cos x = f(x)$: chẵn. $g(-x) = \frac{-x}{x^2 + 3} = -g(x)$: lẻ.`}</T>
+                <T>{String.raw`$f(-x) = (x^4 - 2)\cos x = f(x)$: chẵn. $g(-x) = \frac{-x}{\pi(x^2 + 3)} = -g(x)$: lẻ. Nhớ: $\cos$ chẵn, đa thức bậc chẵn nhân $\cos$ vẫn chẵn.`}</T>
               </Step>,
             ]}
             answer="$f$ chẵn, $g$ lẻ, chọn B"

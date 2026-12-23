@@ -209,7 +209,7 @@ export const chuong3: LectureChapter = {
             answer="$-\frac{1}{2}$"
           />
           <Example
-            title="Dạng $0^0$\"
+            title="Dạng $0^0$"
             source="Ví dụ minh họa"
             problem={<T>{String.raw`Tính $\displaystyle\lim_{x \to 0^+} x^{x}$.`}</T>}
             steps={[
@@ -277,7 +277,19 @@ export const chuong3: LectureChapter = {
           <Example
             title="Câu 10 · đạo hàm hàm hợp"
             source="Đề 102 · áp dụng 3.1"
-            problem={<T>{String.raw`Tính $f'(x)$ với $f(x) = (3 + \cos 5x^2)^{-4}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Tính $f'(x)$ với $f(x) = (3 + \cos 5x^2)^{-4}$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $f'(x) = \dfrac{-40x\sin 5x^2}{(3 + \cos 5x^2)^5}$`,
+                    String.raw`B. $f'(x) = \dfrac{40x\sin 5x^2}{(3 + \cos 5x^2)^5}$`,
+                    String.raw`C. $f'(x) = -\dfrac{\sin 5x^2}{(3 + \cos 5x^2)^5}$`,
+                    String.raw`D. $f'(x) = \dfrac{\sin 5x^2}{(3 + \cos 5x^2)^5}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Lớp ngoài">
                 <T>{String.raw`$(u^{-4})' = -4u^{-5} u'$ với $u = 3 + \cos 5x^2$.`}</T>
@@ -285,6 +297,7 @@ export const chuong3: LectureChapter = {
               <Step key="2" title="Lớp trong">
                 <T>{String.raw`$u' = -\sin 5x^2 \cdot 10x$.`}</T>
                 <MD>{String.raw`f'(x) = -4(3 + \cos 5x^2)^{-5} \cdot (-10x \sin 5x^2) = \frac{40x \sin 5x^2}{(3 + \cos 5x^2)^5}`}</MD>
+                <T>{String.raw`Hai dấu trừ (của số mũ $-4$ và của đạo hàm $\cos$) triệt tiêu nhau, nên kết quả mang dấu dương. Phương án A quên điều này.`}</T>
               </Step>,
             ]}
             answer="Chọn B"
@@ -292,7 +305,19 @@ export const chuong3: LectureChapter = {
           <Example
             title="Câu 13 · vi phân cấp hai"
             source="Đề 102 · áp dụng 3.3"
-            problem={<T>{String.raw`Cho $f(x) = x^2 e^{2x - 1}$. Tính $d^2 f(1)$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Cho $f(x) = x^2 e^{2x - 1}$. Tính $d^2 f(1)$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $-2\,dx^2$`,
+                    String.raw`B. $14e\,dx^2$`,
+                    String.raw`C. $10e\,dx^2$`,
+                    String.raw`D. $2e\,dx^2$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Leibniz cấp 2">
                 <MD>{String.raw`f'' = 2e^{2x-1} + 2 \cdot 2x \cdot 2e^{2x-1} + x^2 \cdot 4e^{2x-1} = e^{2x-1}(4x^2 + 8x + 2)`}</MD>
@@ -305,8 +330,20 @@ export const chuong3: LectureChapter = {
           />
           <Example
             title="Câu 14 · bất đẳng thức Lagrange"
-            source="Đề 102 · áp dụng 3.4"
-            problem={<T>{String.raw`Với $0 < a < b < \frac{\pi}{2}$, khẳng định nào đúng? (D) $\sin b - \sin a < (b - a)\cos a$.`}</T>}
+            source="Đề 102 · áp dụng 3.5.2 (Lagrange)"
+            problem={
+              <>
+                <T>{String.raw`Cho $0 < a < b < \frac{\pi}{2}$. Áp dụng định lý Lagrange, khẳng định nào đúng?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\sin b - \sin a < (b - a)\cos b$`,
+                    String.raw`B. $\sin b - \sin a > \frac{b - a}{2}\cos a$`,
+                    String.raw`C. $\sin b - \sin a > (b - a)\cos a$`,
+                    String.raw`D. $\sin b - \sin a < (b - a)\cos a$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Lagrange cho $\sin x$">
                 <T>{String.raw`$\sin b - \sin a = (b - a)\cos c$ với $a < c < b$.`}</T>
@@ -320,7 +357,19 @@ export const chuong3: LectureChapter = {
           <Example
             title="Câu 15 · đạo hàm cấp 2023 tại 0"
             source="Đề 102 · áp dụng Leibniz"
-            problem={<T>{String.raw`Cho $y = x\cos 3x$. Tính $y^{(2023)}(0)$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Cho $y = x\cos 3x$. Tính $y^{(2023)}(0)$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $3^{2022} \cdot 2021$`,
+                    String.raw`B. $-2023 \cdot 3^{2022}$`,
+                    String.raw`C. $2023 \cdot 3^{2022}$`,
+                    String.raw`D. $-3^{2021} \cdot 2022$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Leibniz với $u = x$">
                 <T>{String.raw`$y^{(n)} = x(\cos 3x)^{(n)} + n(\cos 3x)^{(n-1)}$. Tại $x = 0$ số hạng đầu bằng $0$.`}</T>
@@ -346,7 +395,19 @@ export const chuong3: LectureChapter = {
           <Example
             title="Câu 23 · đạo hàm hàm tham số"
             source="Đề 102 · áp dụng 3.1"
-            problem={<T>{String.raw`$x = t^3 + 2t$, $y = t^5 + 4t + 1$. Tính $y'(x)$ tại $t = 2$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`$x = t^3 + 2t$, $y = t^5 + 4t + 1$. Tính $y'(x)$ tại $t = 2$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $5$`,
+                    String.raw`B. $\frac{5}{2}$`,
+                    String.raw`C. $6$`,
+                    String.raw`D. $\frac{1}{6}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Đạo hàm theo $t$">
                 <T>{String.raw`$x'(t) = 3t^2 + 2 = 14$, $y'(t) = 5t^4 + 4 = 84$ tại $t = 2$.`}</T>
@@ -360,12 +421,27 @@ export const chuong3: LectureChapter = {
           <Example
             title="Câu 24 · khai triển Taylor tại $x_0 = 1$"
             source="Đề 102 · áp dụng 3.5"
-            problem={<T>{String.raw`Khai triển Taylor của $f(x) = \ln(5 + x)$ tại $x_0 = 1$ đến $o((x - 1)^3)$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Khai triển Taylor của $f(x) = \ln(5 + x)$ tại $x_0 = 1$ đến $o((x - 1)^3)$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\ln 5 + \sum_{n=1}^{3} \frac{(-1)^n (x - 1)^n}{(n + 1)5^{n+1}} + o\big((x - 1)^3\big)$`,
+                    String.raw`B. $\ln 5 + \sum_{n=0}^{2} \frac{(-1)^n (x - 1)^{n+1}}{(n + 1)5^{n+1}} + o\big((x - 1)^3\big)$`,
+                    String.raw`C. $\ln 6 + \sum_{n=1}^{3} \frac{(-1)^n (x - 1)^n}{(n + 1)6^n} + o\big((x - 1)^3\big)$`,
+                    String.raw`D. $\ln 6 + \sum_{n=0}^{2} \frac{(-1)^n (x - 1)^{n+1}}{(n + 1)6^{n+1}} + o\big((x - 1)^3\big)$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Đặt $t = x - 1$">
                 <MD>{String.raw`\ln(5 + x) = \ln(6 + t) = \ln 6 + \ln\left(1 + \frac{t}{6}\right)`}</MD>
               </Step>,
               <Step key="2" title="Khai triển $\ln(1 + u)$ với $u = \frac{t}{6}$">
+                <T>{String.raw`$\ln(1 + u) = u - \frac{u^2}{2} + \frac{u^3}{3} + o(u^3)$, thay $u = \frac{x - 1}{6}$:`}</T>
+                <MD>{String.raw`\ln(5 + x) = \ln 6 + \frac{x - 1}{6} - \frac{(x - 1)^2}{2 \cdot 6^2} + \frac{(x - 1)^3}{3 \cdot 6^3} + o\big((x - 1)^3\big)`}</MD>
+                <T>{String.raw`Viết gọn bằng dấu tổng (đúng dạng phương án D):`}</T>
                 <MD>{String.raw`\ln(5 + x) = \ln 6 + \sum_{n=0}^{2} \frac{(-1)^n (x - 1)^{n+1}}{(n + 1) 6^{n+1}} + o\big((x - 1)^3\big)`}</MD>
               </Step>,
             ]}
@@ -374,16 +450,28 @@ export const chuong3: LectureChapter = {
           <Example
             title="Câu 30 · khẳng định sai về $x^{2x}$"
             source="Đề 102 · áp dụng hàm mũ–lũy thừa"
-            problem={<T>{String.raw`Cho $f(x) = x^{2x}$, $x > 0$. Khẳng định "$f'(2) = 32$" đúng hay sai?`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Cho $f(x) = x^{2x}$, $x > 0$. Khẳng định nào **không** đúng?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $f(x) > 16$ với mọi $x > 2$`,
+                    String.raw`B. $f(x) = e^{2x\ln x}$`,
+                    String.raw`C. $f'(2) = 32$`,
+                    String.raw`D. $f'(1) = 2$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Logarit hóa">
                 <T>{String.raw`$\ln f = 2x \ln x$, nên $\frac{f'}{f} = 2\ln x + 2$ và $f'(x) = x^{2x}(2\ln x + 2)$.`}</T>
               </Step>,
               <Step key="2" title="Thay $x = 2$">
-                <T>{String.raw`$f'(2) = 16(2\ln 2 + 2) \approx 54{,}2 \ne 32$. Khẳng định sai.`}</T>
+                <T>{String.raw`$f'(2) = 16(2\ln 2 + 2) \approx 54{,}2 \ne 32$, nên C sai. Các câu còn lại đúng: $f'(1) = 1 \cdot (0 + 2) = 2$; $x^{2x} = e^{2x\ln x}$; $f$ tăng khi $x > 1$ nên $f(x) > f(2) = 16$ với $x > 2$.`}</T>
               </Step>,
             ]}
-            answer="Đó là đáp án C (khẳng định sai)"
+            answer="Chọn C"
           />
         </>
       ),

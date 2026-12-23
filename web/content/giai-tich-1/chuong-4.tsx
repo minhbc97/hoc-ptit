@@ -94,6 +94,7 @@ export const chuong4: LectureChapter = {
                 <MD>{String.raw`F(x) = \frac{1}{8}\ln\left|\frac{x - 1}{x + 1}\right| - \frac{1}{4\sqrt{3}}\arctan\frac{x}{\sqrt{3}} + C`}</MD>
               </Step>,
             ]}
+            answer={String.raw`$F(x) = \frac{1}{8}\ln\left|\frac{x - 1}{x + 1}\right| - \frac{1}{4\sqrt{3}}\arctan\frac{x}{\sqrt{3}} + C$`}
           />
         </>
       ),
@@ -210,6 +211,7 @@ export const chuong4: LectureChapter = {
                 <T>{String.raw`$\frac{1}{2}\ln(x^2 + 1)\Big|_1^{b} \to +\infty$: phân kỳ, bằng $+\infty$.`}</T>
               </Step>,
             ]}
+            answer="Lần lượt: hội tụ về $\frac{\pi}{2}$; phân kỳ; phân kỳ"
           />
           <Example
             title="Xét hội tụ bằng so sánh"
@@ -223,6 +225,7 @@ export const chuong4: LectureChapter = {
                 <T>{String.raw`$\frac{x}{\sqrt{e^{2x} - 1}} = \frac{x}{e^x\sqrt{1 - e^{-2x}}} \sim \frac{x}{e^x}$ khi $x \to +\infty$, và $\int_1^{+\infty} x e^{-x}dx$ hội tụ (Ví dụ 4.52). Vậy hội tụ.`}</T>
               </Step>,
             ]}
+            answer="Cả hai tích phân đều hội tụ"
           />
         </>
       ),
@@ -238,10 +241,22 @@ export const chuong4: LectureChapter = {
           <Example
             title="Câu 12 · tính chất tích phân bất định"
             source="Đề 102 · áp dụng 4.1"
-            problem={<T>{String.raw`Khẳng định nào sai? (C) $d\left(\int f(x)\,dx\right) = f(x)$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Khẳng định nào về tích phân bất định **không** đúng?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\int \lambda f(x)\,dx = \lambda\int f(x)\,dx$ ($\lambda \ne 0$)`,
+                    String.raw`B. $\left(\int f(x)\,dx\right)' = f(x)$`,
+                    String.raw`C. $d\left(\int f(x)\,dx\right) = f(x)$`,
+                    String.raw`D. $\int [f(x) - g(x)]\,dx = \int f(x)\,dx - \int g(x)\,dx$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="So với công thức đúng">
-                <T>{String.raw`Đúng là $d\left(\int f(x)\,dx\right) = f(x)\,dx$: vi phân phải có $dx$. Thiếu $dx$ là sai.`}</T>
+                <T>{String.raw`A, B, D là các tính chất đúng. Với C, công thức đúng là $d\left(\int f(x)\,dx\right) = f(x)\,dx$: vi phân phải có $dx$. Thiếu $dx$ là sai.`}</T>
               </Step>,
             ]}
             answer="Chọn C"
@@ -249,13 +264,25 @@ export const chuong4: LectureChapter = {
           <Example
             title="Câu 18 · tổng Riemann ra $\ln 2$"
             source="Đề 102 · áp dụng 4.2"
-            problem={<T>{String.raw`Tính $\displaystyle\lim_{n\to\infty} \sum_{k=1}^{n} \frac{1}{n + k}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Xét $S_n = \sqrt[n]{e}\left(\dfrac{1}{n + 1} + \dfrac{1}{n + 2} + \dots + \dfrac{1}{n + n}\right)$. Tính $\displaystyle\lim_{n\to\infty} S_n$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $0$`,
+                    String.raw`B. $\frac{\pi}{4}$`,
+                    String.raw`C. $\frac{\pi}{2}$`,
+                    String.raw`D. $\ln 2$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Đưa về dạng $\frac{1}{n}\sum f(k/n)$">
                 <MD>{String.raw`\sum_{k=1}^{n} \frac{1}{n + k} = \frac{1}{n}\sum_{k=1}^{n} \frac{1}{1 + k/n}`}</MD>
               </Step>,
               <Step key="2" title="Tích phân">
-                <T>{String.raw`$\int_0^1 \frac{dx}{1 + x} = \ln 2$.`}</T>
+                <T>{String.raw`Tổng trong ngoặc tiến về $\int_0^1 \frac{dx}{1 + x} = \ln 2$, còn $\sqrt[n]{e} = e^{1/n} \to 1$. Vậy $\lim S_n = 1 \cdot \ln 2 = \ln 2$.`}</T>
               </Step>,
             ]}
             answer="$\ln 2$, chọn D"
@@ -263,7 +290,19 @@ export const chuong4: LectureChapter = {
           <Example
             title="Câu 19 · Newton–Leibniz"
             source="Đề 102 · áp dụng 4.2"
-            problem={<T>{String.raw`Tính $\int_0^1 e^{-3x}\,dx$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Tính $\int_0^1 e^{-3x}\,dx$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $I = 3 + 3e^3$`,
+                    String.raw`B. $I < 0$`,
+                    String.raw`C. $I = \frac{1}{3} - \frac{1}{3e^3}$`,
+                    String.raw`D. $I = 3 - \frac{3}{e^3}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Nguyên hàm rồi thay cận">
                 <MD>{String.raw`\int_0^1 e^{-3x}\,dx = \left[-\frac{e^{-3x}}{3}\right]_0^1 = \frac{1}{3} - \frac{1}{3e^3}`}</MD>
@@ -274,10 +313,22 @@ export const chuong4: LectureChapter = {
           <Example
             title="Câu 28 · tổng Riemann có tham số"
             source="Đề 102 · áp dụng 4.2"
-            problem={<T>{String.raw`Với $a \ne 0$, tính $\displaystyle\lim_{n\to\infty} \frac{1}{n}\sum_{k=0}^{n-1} \cos\frac{ka}{n}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Với $a \ne 0$, xét $S_n = \dfrac{1}{n}\left(1 + \cos\dfrac{a}{n} + \cos\dfrac{2a}{n} + \dots + \cos\dfrac{(n - 1)a}{n}\right)$. Tính $\lim S_n$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\frac{\sin a}{a}$`,
+                    String.raw`B. $\frac{1 + \cos a}{a}$`,
+                    String.raw`C. $\frac{1 + \sin a}{a}$`,
+                    String.raw`D. $\frac{\cos a}{a}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Nhận dạng">
-                <T>{String.raw`Tổng Riemann (mút trái) của $f(x) = \cos ax$ trên $[0, 1]$.`}</T>
+                <T>{String.raw`$S_n = \frac{1}{n}\sum_{k=0}^{n-1} \cos\left(a \cdot \frac{k}{n}\right)$: tổng Riemann (chọn mút trái) của $f(x) = \cos ax$ trên $[0, 1]$.`}</T>
               </Step>,
               <Step key="2" title="Tính">
                 <T>{String.raw`$\int_0^1 \cos ax\,dx = \frac{\sin a}{a}$.`}</T>
@@ -299,7 +350,19 @@ export const chuong4: LectureChapter = {
           <Example
             title="Câu 29 · tách bình phương dưới căn"
             source="Đề 102 · áp dụng 4.1"
-            problem={<T>{String.raw`Tính $\int \dfrac{dx}{\sqrt{(4x + 1)(1 - x)}}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Tính $\int \dfrac{dx}{\sqrt{(4x + 1)(1 - x)}}$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\frac{1}{2}\arcsin\frac{8x - 3}{5} + C$`,
+                    String.raw`B. $\arccos\frac{8x - 3}{5} + C$`,
+                    String.raw`C. $\arcsin\frac{8x - 3}{5} + C$`,
+                    String.raw`D. $\frac{1}{2}\arccos\frac{8x - 3}{5} + C$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Khai triển và tách bình phương">
                 <MD>{String.raw`(4x + 1)(1 - x) = -4x^2 + 3x + 1 = 4\left[\frac{25}{64} - \left(x - \frac{3}{8}\right)^2\right]`}</MD>
@@ -314,9 +377,22 @@ export const chuong4: LectureChapter = {
           <Example
             title="Câu 39 · tích phân suy rộng loại 1"
             source="Đề 102 · áp dụng 4.4"
-            problem={<T>{String.raw`Với $a > 0$, $a \ne 1$, tính $\displaystyle\int_1^{+\infty} \frac{dx}{(x + 1)(x + a)}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Với $a > 1$, tính $I = \displaystyle\int_1^{+\infty} \frac{dx}{x^2 + (a + 1)x + a}$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $-\ln\frac{a + 1}{2}$`,
+                    String.raw`B. $\ln\frac{a + 1}{2}$`,
+                    String.raw`C. $-\frac{1}{a + 1}\ln(a + 1)$`,
+                    String.raw`D. $\frac{1}{a - 1}\ln\frac{a + 1}{2}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
-              <Step key="1" title="Tách phân thức">
+              <Step key="1" title="Phân tích mẫu rồi tách phân thức">
+                <T>{String.raw`$x^2 + (a + 1)x + a = (x + 1)(x + a)$ (hai nghiệm $-1$ và $-a$).`}</T>
                 <MD>{String.raw`\frac{1}{(x + 1)(x + a)} = \frac{1}{a - 1}\left(\frac{1}{x + 1} - \frac{1}{x + a}\right)`}</MD>
               </Step>,
               <Step key="2" title="Lấy giới hạn">

@@ -48,6 +48,7 @@ export const chuong5: LectureChapter = {
                 <T>{String.raw`$|q^n| \ge 1$ nên $q^n \not\to 0$: vi phạm điều kiện cần, chuỗi phân kỳ.`}</T>
               </Step>,
             ]}
+            answer="Hội tụ khi và chỉ khi $|q| < 1$, khi đó tổng bằng $\frac{1}{1 - q}$"
           />
         </>
       ),
@@ -122,6 +123,7 @@ export const chuong5: LectureChapter = {
                 <T>{String.raw`$\frac{1 + (-1)^n\sqrt{n}}{n} = \frac{1}{n} + \frac{(-1)^n}{\sqrt{n}}$. Chuỗi $\sum \frac{(-1)^n}{\sqrt{n}}$ hội tụ, chuỗi điều hòa $\sum \frac{1}{n}$ phân kỳ. Theo nhận xét 6 (tr. 33): hội tụ cộng phân kỳ là phân kỳ.`}</T>
               </Step>,
             ]}
+            answer="Chuỗi thứ nhất hội tụ với mọi $\alpha > 0$ (tuyệt đối khi $\alpha > 1$, bán hội tụ khi $0 < \alpha \le 1$); chuỗi thứ hai phân kỳ"
           />
         </>
       ),
@@ -193,6 +195,7 @@ export const chuong5: LectureChapter = {
                 <MD>{String.raw`f(x) = \sum_{n=0}^\infty (-1)^n\left(\frac{2}{3^{n+1}} - \frac{1}{2^{n+1}}\right)(x - 1)^n, \quad -1 < x < 3`}</MD>
               </Step>,
             ]}
+            answer={String.raw`$f(x) = \sum_{n=0}^\infty (-1)^n\left(\frac{2}{3^{n+1}} - \frac{1}{2^{n+1}}\right)(x - 1)^n$ với $-1 < x < 3$`}
           />
           <Example
             title="Chuỗi Fourier của hàm chẵn"
@@ -226,7 +229,19 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 2 · tiêu chuẩn so sánh"
             source="Đề 102 · áp dụng 5.1.2"
-            problem={<T>{String.raw`Cho $0 \le a_n \le b_n$, chuỗi (I) $\sum a_n$ và (II) $\sum b_n$. Khẳng định sai là: "(II) phân kỳ thì (I) phân kỳ".`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Hai chuỗi số dương (I) $\sum a_n$, (II) $\sum b_n$ thỏa $a_n \le b_n$ với mọi $n \ge n_0$. Khẳng định nào **không** đúng?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. (II) hội tụ thì (I) hội tụ.`,
+                    String.raw`B. (II) phân kỳ thì (I) phân kỳ.`,
+                    String.raw`C. (I) phân kỳ thì dãy tổng riêng của (II) có giới hạn $+\infty$.`,
+                    String.raw`D. (I) phân kỳ thì (II) phân kỳ.`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Phản ví dụ">
                 <T>{String.raw`$a_n = \frac{1}{n^2} \le b_n = \frac{1}{n}$: (II) phân kỳ nhưng (I) hội tụ. So sánh chỉ cho chiều "lớn hội tụ thì nhỏ hội tụ" và "nhỏ phân kỳ thì lớn phân kỳ".`}</T>
@@ -237,7 +252,19 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 16 · tổng chuỗi bằng $e^x$"
             source="Đề 102 · áp dụng 5.3.2"
-            problem={<T>{String.raw`Tính $\displaystyle\sum_{n=1}^{\infty} \frac{3^{n-2}}{n!}$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Tính $\displaystyle\sum_{n=1}^{\infty} \frac{3^{n-2}}{n!}$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\ln\frac{3}{4}$`,
+                    String.raw`B. $\frac{1}{9}\ln\frac{3}{4}$`,
+                    String.raw`C. $\frac{1}{9}(e^3 - 1)$`,
+                    String.raw`D. $\frac{1}{9}e^3$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Đưa về chuỗi $e^3$">
                 <MD>{String.raw`\sum_{n=1}^\infty \frac{3^{n-2}}{n!} = \frac{1}{9}\sum_{n=1}^\infty \frac{3^n}{n!} = \frac{1}{9}\left(e^3 - 1\right)`}</MD>
@@ -249,13 +276,26 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 32 · hai chuỗi"
             source="Đề 102 · áp dụng 5.1.2–5.1.3"
-            problem={<T>{String.raw`(I) $\sum \dfrac{(-1)^{n-1} n}{n^2 + 1}$; (II) $\sum\left(\sin\dfrac{1}{n} + \dfrac{1}{2^n}\right)$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`(I) $\displaystyle\sum_{n=1}^\infty \frac{(-1)^{n-1} n}{n^2 + 1}$; (II) $\displaystyle\sum_{n=1}^\infty \sin\left[\pi\left(\frac{1}{n} + 2n\right)\right]$. Khẳng định nào đúng?`}</T>
+                <UL
+                  items={[
+                    String.raw`A. (I) hội tụ, (II) hội tụ.`,
+                    String.raw`B. (I) phân kỳ, (II) phân kỳ.`,
+                    String.raw`C. (I) hội tụ, (II) phân kỳ.`,
+                    String.raw`D. (I) phân kỳ, (II) hội tụ.`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="(I) Leibniz">
                 <T>{String.raw`$\frac{n}{n^2 + 1}$ giảm (với $n \ge 1$) và về $0$: hội tụ.`}</T>
               </Step>,
-              <Step key="2" title="(II) So sánh">
-                <T>{String.raw`$\sin\frac{1}{n} \sim \frac{1}{n}$ nên $\sum \sin\frac{1}{n}$ phân kỳ; $\sum \frac{1}{2^n}$ hội tụ. Tổng phân kỳ + hội tụ là phân kỳ.`}</T>
+              <Step key="2" title="(II) Bỏ chu kỳ $2\pi$ rồi so sánh">
+                <T>{String.raw`$\sin\left[\pi\left(\frac{1}{n} + 2n\right)\right] = \sin\left(\frac{\pi}{n} + 2n\pi\right) = \sin\frac{\pi}{n}$ vì $\sin$ tuần hoàn chu kỳ $2\pi$.`}</T>
+                <T>{String.raw`Số hạng dương và $\sin\frac{\pi}{n} \sim \frac{\pi}{n}$, mà $\sum \frac{1}{n}$ phân kỳ, nên (II) phân kỳ.`}</T>
               </Step>,
             ]}
             answer="(I) hội tụ, (II) phân kỳ, chọn C"
@@ -263,7 +303,19 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 38 · miền hội tụ"
             source="Đề 102 · áp dụng 5.3.1"
-            problem={<T>{String.raw`Tìm miền hội tụ của $\displaystyle\sum_{n=1}^\infty \left(\frac{n + 1}{3n + 2}\right)^n x^n$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Tìm miền hội tụ của $\displaystyle\sum_{n=1}^\infty \left(\frac{n + 1}{3n + 2}\right)^n x^n$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $(-3, 3]$`,
+                    String.raw`B. $(-3, 3)$`,
+                    String.raw`C. $[-3, 3)$`,
+                    String.raw`D. $(-1, 1)$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Bán kính theo Cauchy">
                 <T>{String.raw`$\sqrt[n]{|a_n|} = \frac{n + 1}{3n + 2} \to \frac{1}{3}$, nên $R = 3$.`}</T>
@@ -288,13 +340,26 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 6 · hạ bậc rồi khai triển"
             source="Đề 102 · áp dụng 5.3.2"
-            problem={<T>{String.raw`Khai triển Maclaurin của $f(x) = \cos^2 2x$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Khai triển Maclaurin của $f(x) = \cos^2 2x$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\frac{1}{2} - \frac{1}{2}\sum_{n=0}^\infty \frac{(-1)^n 4^{2n} x^{2n}}{(2n)!}$`,
+                    String.raw`B. $\frac{1}{2} + \frac{1}{2}\sum_{n=1}^\infty \frac{(-1)^n 4^{2n} x^{2n}}{(2n)!}$`,
+                    String.raw`C. $\frac{1}{2} - \frac{1}{2}\sum_{n=1}^\infty \frac{(-1)^n 4^{2n} x^{2n}}{(2n)!}$`,
+                    String.raw`D. $\frac{1}{2} + \frac{1}{2}\sum_{n=0}^\infty \frac{(-1)^n 4^{2n} x^{2n}}{(2n)!}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Hạ bậc">
                 <T>{String.raw`$\cos^2 2x = \frac{1}{2} + \frac{1}{2}\cos 4x$.`}</T>
               </Step>,
               <Step key="2" title="Thay $4x$ vào chuỗi $\cos$">
-                <MD>{String.raw`\cos^2 2x = \frac{1}{2} + \frac{1}{2}\sum_{n=0}^\infty \frac{(-1)^n 4^{2n} x^{2n}}{(2n)!}`}</MD>
+                <MD>{String.raw`\cos^2 2x = \frac{1}{2} + \frac{1}{2}\sum_{n=0}^\infty \frac{(-1)^n 4^{2n} x^{2n}}{(2n)!}, \quad x \in \mathbb{R}`}</MD>
+                <T>{String.raw`Phân biệt với B: tổng phải bắt đầu từ $n = 0$. Kiểm tra tại $x = 0$: $\cos^2 0 = 1 = \frac{1}{2} + \frac{1}{2} \cdot 1$, khớp với D.`}</T>
               </Step>,
             ]}
             answer="Chọn D"
@@ -302,7 +367,19 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 21 · chuỗi Fourier sin"
             source="Đề 102 · áp dụng 5.4"
-            problem={<T>{String.raw`Khai triển $f(x) = x$ trên $(0, 3)$ thành chuỗi Fourier theo các hàm sin.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Khai triển $f(x) = x$ trên $(0, 3)$ thành chuỗi Fourier theo các hàm sin.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $\frac{9}{\pi}\sum_{n=1}^\infty \frac{(-1)^n}{n}\sin\frac{n\pi x}{3}$`,
+                    String.raw`B. $\sum_{n=1}^\infty \frac{(-1)^n}{n}\sin\frac{n\pi x}{6}$`,
+                    String.raw`C. $\frac{3}{\pi}\sum_{n=1}^\infty \frac{(-1)^n}{n}\sin\frac{n\pi x}{6}$`,
+                    String.raw`D. $\frac{6}{\pi}\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}\sin\frac{n\pi x}{3}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Thác triển lẻ, $l = 3$">
                 <MD>{String.raw`b_n = \frac{2}{3}\int_0^3 x\sin\frac{n\pi x}{3}dx`}</MD>
@@ -317,7 +394,19 @@ export const chuong5: LectureChapter = {
           <Example
             title="Câu 40 · khai triển Taylor tại $x_0 = 2$"
             source="Đề 102 · áp dụng 5.3.2"
-            problem={<T>{String.raw`Khai triển $f(x) = (x - 2)^3 e^{5x}$ theo lũy thừa của $x - 2$.`}</T>}
+            problem={
+              <>
+                <T>{String.raw`Khai triển $f(x) = (x - 2)^3 e^{5x}$ theo lũy thừa của $x - 2$.`}</T>
+                <UL
+                  items={[
+                    String.raw`A. $e^{10}\sum_{n=0}^\infty \frac{5^n}{n!}(x - 2)^{n+3}$`,
+                    String.raw`B. $e^{5}\sum_{n=0}^\infty \frac{5^n}{n!}(x - 2)^{n+3}$`,
+                    String.raw`C. $e^{10}\sum_{n=1}^\infty \frac{5^n}{n!}(x - 2)^{n+3}$`,
+                    String.raw`D. $e^{5}\sum_{n=1}^\infty \frac{5^n}{n!}(x - 2)^{n+3}$`,
+                  ]}
+                />
+              </>
+            }
             steps={[
               <Step key="1" title="Tách $e^{5x}$">
                 <T>{String.raw`$e^{5x} = e^{10} e^{5(x - 2)} = e^{10}\sum_{n=0}^\infty \frac{5^n (x - 2)^n}{n!}$.`}</T>
