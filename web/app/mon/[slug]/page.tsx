@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeftIcon, FileTextIcon, VideoIcon } from "@radix-ui/react-icons";
+import { ChevronLeftIcon, DownloadIcon, ExternalLinkIcon, FileTextIcon, VideoIcon } from "@radix-ui/react-icons";
 import { STATUS_LABEL, allSubjects, findSubject } from "@/content/curriculum";
+import { DOCSPTIT_DIR, DOCSPTIT_URL, DRIVE } from "@/content/downloads";
 import { LECTURES } from "@/content/lectures";
 import { semesterHref } from "@/components/library";
 import { formatSize, getDocsIndex, getSubjectDocs } from "@/lib/docs";
@@ -70,21 +71,36 @@ async function SubjectPageContent({ params }: Pick<PageProps<"/mon/[slug]">, "pa
       </section>
 
       <section className="docs-grid" aria-label="Tài liệu">
-        <DocColumn title="Tài liệu chính thức" files={docs.official} scanned={scanned} />
-        <DocColumn title="Tài liệu tham khảo" files={docs.reference} scanned={scanned} />
+        <DocColumn title="Tài liệu chính thức" files={docs.official} scanned={scanned} drive={DRIVE[slug]?.official} />
+        <DocColumn title="Tài liệu tham khảo" files={docs.reference} scanned={scanned} drive={DRIVE[slug]?.reference} />
       </section>
     </div>
   );
 }
 
-function DocColumn({ title, files, scanned }: { title: string; files: DocFile[]; scanned: boolean }) {
+function DocColumn({ title, files, scanned, drive }: { title: string; files: DocFile[]; scanned: boolean; drive?: string }) {
+  const fromDocsPtit = files.some((f) => f.path.includes(DOCSPTIT_DIR));
   const groups = KIND_ORDER.map((k) => ({ kind: k, items: files.filter((f) => f.kind === k) })).filter((g) => g.items.length);
   return (
     <div className="card section-card">
       <div className="docs-head">
         <h2>{title}</h2>
-        <span className="tag tag-local">Chỉ trên máy</span>
+        {drive ? (
+          <a className="btn btn-primary btn-sm" href={drive} target="_blank" rel="noreferrer">
+            <DownloadIcon /> Tải trên Drive
+          </a>
+        ) : (
+          <span className="tag tag-local">Chỉ trên máy</span>
+        )}
       </div>
+      {fromDocsPtit && (
+        <p className="soft docs-src">
+          Một phần lấy từ kho công khai{" "}
+          <a href={DOCSPTIT_URL} target="_blank" rel="noreferrer">
+            DocsPTIT <ExternalLinkIcon aria-hidden />
+          </a>
+        </p>
+      )}
       {!scanned ? (
         <p className="soft">Chưa quét kho. Chạy <code className="mono">npm run scan</code> trên máy có kho tài liệu.</p>
       ) : groups.length === 0 ? (

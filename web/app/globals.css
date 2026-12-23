@@ -327,3 +327,5 @@ tr:has(.subj-link:focus-visible) { box-shadow: inset 0 0 0 3px var(--ink); }
   .box, .quiz-item { padding: var(--sp-3); }
   .lec-nav .btn-primary { flex: 1; justify-content: space-between; }
 }
+.docs-src { margin: 0 0 var(--sp-2); font-size: var(--fs-sm, .875rem); }
+.docs-src a { display: inline-flex; align-items: center; gap: 4px; }
