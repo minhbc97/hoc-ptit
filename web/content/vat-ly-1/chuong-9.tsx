@@ -101,14 +101,14 @@ export const vl9: LectureChapter = {
     {
       id: "bai-tap",
       part: 2,
-      kicker: "Áp dụng công thức của chương",
+      kicker: "Bài luyện tập (tự soạn)",
       title: "Tụ phẳng có điện môi",
       navTitle: "Bài tập chương 9",
       body: (
         <>
           <Bai
             title="Bài 1 · điện tích liên kết trong tụ phẳng"
-            source={GT}
+            source="Bài luyện tập tự soạn theo công thức chương 9"
             problem={String.raw`Tụ phẳng có mật độ điện tích tự do $\sigma = 4 \cdot 10^{-6}$ C/m², lấp đầy điện môi $\varepsilon = 4$. Tính $E_0$, $E$ trong điện môi, $P_e$ và mật độ điện tích liên kết $\sigma'$.`}
             steps={[
               ["Khi chưa có điện môi", String.raw`$E_0 = \frac{\sigma}{\varepsilon_0} = \frac{4 \cdot 10^{-6}}{8{,}86 \cdot 10^{-12}} \approx 4{,}5 \cdot 10^5$ V/m.`],
@@ -120,7 +120,7 @@ export const vl9: LectureChapter = {
           />
           <Bai
             title="Bài 2 · lấp điện môi vào tụ"
-            source={GT}
+            source="Bài luyện tập tự soạn theo công thức chương 9"
             problem={String.raw`Tụ phẳng không khí được nạp đến $U$ rồi ngắt khỏi nguồn. Lấp đầy điện môi $\varepsilon$ vào giữa hai bản. $C$, $Q$, $U$, $E$, $W$ thay đổi thế nào? Nếu vẫn nối với nguồn thì sao?`}
             steps={[
               ["Ngắt nguồn: $Q$ giữ nguyên", String.raw`$C' = \varepsilon C$; $U' = \frac{Q}{C'} = \frac{U}{\varepsilon}$; $E' = \frac{E}{\varepsilon}$; $W' = \frac{Q^2}{2C'} = \frac{W}{\varepsilon}$.`],
