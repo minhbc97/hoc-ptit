@@ -125,12 +125,12 @@ a { color: inherit; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
 /* ================= Thanh trên cùng ================= */
-.topbar {
-  position: sticky; top: 0; z-index: 20;
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: var(--bw) solid var(--line); }
+/* Nền và viền chạy hết màn; phần nội dung bên trong chỉ rộng bằng khối nội dung trang. */
+.topbar-in {
   display: flex; align-items: center; gap: var(--sp-6);
-  height: var(--topbar-h); padding: 0 var(--sp-6);
-  max-width: var(--page-max); margin: 0 auto; /* rộng bằng khối nội dung, không tràn hết màn */
-  background: var(--bg); border-bottom: var(--bw) solid var(--line);
+  height: calc(var(--topbar-h) - var(--bw)); padding: 0 var(--sp-6); /* trừ viền để tổng cao vẫn bằng --topbar-h */
+  max-width: var(--page-max); margin: 0 auto;
 }
 .brand { display: inline-flex; align-items: center; gap: var(--sp-2); text-decoration: none; color: var(--fg); }
 .brand b { font: 700 1.25rem / 1 var(--font-display); }
@@ -159,12 +159,12 @@ a { color: inherit; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
 .tools .scale { width: 42px; text-align: center; font-size: var(--text-xs); }
 @media (max-width: 640px) {
-  .topbar { gap: var(--sp-3); padding: 0 var(--sp-4); }
+  .topbar-in { gap: var(--sp-3); padding: 0 var(--sp-4); }
   .brand b, .tools .scale { display: none; }
 }
 @media (max-width: 900px) {
   .topbar:has(.top-lec) .topnav, .top-lec-kicker, .top-lec-bar { display: none; }
-  .topbar:has(.top-lec) { gap: var(--sp-3); }
+  .topbar-in:has(.top-lec) { gap: var(--sp-3); }
   .top-lec-title { font-size: 1rem; }
 }
 

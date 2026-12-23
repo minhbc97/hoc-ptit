@@ -28,6 +28,7 @@ export function TopBar() {
 
   return (
     <header className="topbar">
+      <div className="topbar-in">
       <Link href="/" className="brand" aria-label="Học PTIT, về Thư viện">
         <span className="brand-mark" aria-hidden="true"><ReaderIcon /></span>
         <b>Học PTIT</b>
@@ -53,6 +54,7 @@ export function TopBar() {
         <span className="mono muted scale" aria-live="polite">{scale === null ? "" : `${scale}%`}</span>
         <button type="button" className="btn btn-sm btn-icon" onClick={() => step(1)} aria-label="Tăng cỡ chữ"
           disabled={scale !== null && scale >= SCALES[SCALES.length - 1]}>A+</button>
+      </div>
       </div>
     </header>
   );
