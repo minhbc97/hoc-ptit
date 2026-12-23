@@ -44,6 +44,9 @@ export function TopBar() {
         })}
       </nav>
 
+      {/* Trang bài giảng gắn tiêu đề và tiến độ của màn hiện tại vào đây (portal). */}
+      <div id="topbar-slot" className="top-slot" />
+
       <div className="tools">
         <button type="button" className="btn btn-sm btn-icon" onClick={() => step(-1)} aria-label="Giảm cỡ chữ"
           disabled={scale !== null && scale <= SCALES[0]}>A−</button>

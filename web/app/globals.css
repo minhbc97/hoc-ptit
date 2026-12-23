@@ -145,11 +145,26 @@ a { color: inherit; }
 }
 .topnav a:hover { background: var(--peach); color: var(--fg); }
 .topnav a[aria-current="page"] { background: var(--sky); color: var(--fg); border-color: var(--line); box-shadow: 2px 2px 0 var(--shadow-c); }
+/* Tiêu đề và tiến độ của màn bài giảng, gắn vào header */
+.top-slot { flex: 1; min-width: 0; display: flex; }
+.top-lec { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-4); }
+.top-lec-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.top-lec-kicker { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-lec-title { font: 700 1.125rem / 1.25 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-lec-title .katex { font-size: 1em; }
+.top-lec-bar { width: clamp(80px, 14vw, 200px); flex: none; }
+.top-lec-count { font-size: var(--text-xs); flex: none; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); }
 .tools .scale { width: 42px; text-align: center; font-size: var(--text-xs); }
 @media (max-width: 640px) {
   .topbar { gap: var(--sp-3); padding: 0 var(--sp-4); }
   .brand b, .tools .scale { display: none; }
+}
+@media (max-width: 900px) {
+  .topbar:has(.top-lec) .topnav, .top-lec-kicker, .top-lec-bar { display: none; }
+  .topbar:has(.top-lec) { gap: var(--sp-3); }
+  .top-lec-title { font-size: 1rem; }
 }
 
 /* ================= Trang ================= */
@@ -241,8 +256,7 @@ tr:has(.subj-link:focus-visible) { box-shadow: inset 0 0 0 3px var(--ink); }
 
 .lec-main { min-width: 0; padding: var(--sp-6) var(--sp-8) var(--sp-16); }
 .lec-main > * { max-width: var(--reading-w); margin-left: auto; margin-right: auto; }
-.lec-top { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-6); }
-.lec-progress { flex: 1; }
+.lec-top { display: none; }
 .lec-toc-btn { display: none; }
 .lec-head h1 { font-size: var(--text-2xl); margin: var(--sp-1) 0 var(--sp-5); }
 .lec-body { font-size: var(--text-body); line-height: var(--lh-body); display: grid; gap: var(--sp-5); }
@@ -318,6 +332,7 @@ tr:has(.subj-link:focus-visible) { box-shadow: inset 0 0 0 3px var(--ink); }
   .lecture { grid-template-columns: minmax(0, 1fr); }
   .lec-side { display: none; position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 15; height: auto; border-right: 0; }
   .lec-side[data-open] { display: block; }
+  .lec-top { display: flex; margin-bottom: var(--sp-4); }
   .lec-toc-btn { display: inline-flex; }
   .lec-main { padding: var(--sp-5) var(--sp-4) var(--sp-12); }
 }

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { advanceFirstExample } from "./step-list";
 
@@ -24,6 +25,12 @@ export function LectureView({
 }) {
   const [idx, setIdx] = useState(0);
   const [tocOpen, setTocOpen] = useState(false);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- chỗ gắn trên header chỉ có sau khi hydrate
+    setSlot(document.getElementById("topbar-slot"));
+  }, []);
 
   useEffect(() => {
     const fromHash = () => {
@@ -108,18 +115,29 @@ export function LectureView({
           <button type="button" className="btn btn-sm lec-toc-btn" onClick={() => setTocOpen((o) => !o)} aria-expanded={tocOpen}>
             Mục lục
           </button>
-          <div className="bar lec-progress" aria-hidden="true">
-            <i style={{ width: `${((idx + 1) / sections.length) * 100}%` }} />
-          </div>
-          <span className="mono muted">
-            {idx + 1}/{sections.length}
-          </span>
         </div>
 
-        <header className="lec-head">
-          <p className="label">{cur.kicker}</p>
+        {/* Tiêu đề thật cho trình đọc màn hình; bản hiển thị nằm trên header. */}
+        <header className="sr-only">
+          <p>{cur.kicker}</p>
           <h1>{cur.title}</h1>
         </header>
+        {slot &&
+          createPortal(
+            <div className="top-lec" aria-hidden="true">
+              <div className="top-lec-text">
+                <span className="top-lec-kicker">{cur.kicker}</span>
+                <span className="top-lec-title">{cur.title}</span>
+              </div>
+              <div className="bar top-lec-bar">
+                <i style={{ width: `${((idx + 1) / sections.length) * 100}%` }} />
+              </div>
+              <span className="mono muted top-lec-count">
+                {idx + 1}/{sections.length}
+              </span>
+            </div>,
+            slot,
+          )}
         <div className="lec-body" key={cur.id}>
           {cur.body}
         </div>
