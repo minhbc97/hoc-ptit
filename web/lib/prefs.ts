@@ -1,24 +1,13 @@
-/** Tuỳ chọn hiển thị lưu trên máy: sáng/tối và cỡ chữ (A−/A+). */
+/** Tuỳ chọn hiển thị lưu trên máy: cỡ chữ (A−/A+). Web chỉ dùng nền sáng. */
 
-export const THEME_KEY = "hp-theme";
 export const SCALE_KEY = "hp-scale";
 
 /** Các nấc cỡ chữ, tính theo % cỡ gốc của trình duyệt. */
 export const SCALES = [87.5, 100, 112.5, 125, 137.5] as const;
 export const DEFAULT_SCALE = 100;
 
-export type Theme = "light" | "dark";
-
-/**
- * Chạy trong <head> trước khi trang hiện. Không có tuỳ chọn đã lưu thì theo
- * cài đặt sáng/tối của hệ điều hành.
- */
-export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t;var s=parseFloat(localStorage.getItem("${SCALE_KEY}"));if(s>=80&&s<=150){d.style.fontSize=s+"%"}}catch(e){}})();`;
-
-export function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem(THEME_KEY, theme); } catch {}
-}
+/** Chạy trong <head> trước khi trang hiện, để áp cỡ chữ đã lưu mà không bị nháy. */
+export const PREFS_SCRIPT = `(function(){try{var s=parseFloat(localStorage.getItem("${SCALE_KEY}"));if(s>=80&&s<=150){document.documentElement.style.fontSize=s+"%"}}catch(e){}})();`;
 
 export function applyScale(scale: number) {
   document.documentElement.style.fontSize = scale === DEFAULT_SCALE ? "" : `${scale}%`;

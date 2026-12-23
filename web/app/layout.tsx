@@ -9,15 +9,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFF8F1" },
-    { media: "(prefers-color-scheme: dark)", color: "#141821" },
-  ],
+  themeColor: "#FFF8F1",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" data-theme="light" suppressHydrationWarning>
+    <html lang="vi" suppressHydrationWarning>
       <head>
         {/* Áp sáng/tối và cỡ chữ đã lưu trước khi vẽ trang, tránh nháy màu */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
