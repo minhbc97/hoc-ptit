@@ -129,6 +129,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: var(--sp-6);
   height: var(--topbar-h); padding: 0 var(--sp-6);
+  max-width: var(--page-max); margin: 0 auto; /* rộng bằng khối nội dung, không tràn hết màn */
   background: var(--bg); border-bottom: var(--bw) solid var(--line);
 }
 .brand { display: inline-flex; align-items: center; gap: var(--sp-2); text-decoration: none; color: var(--fg); }
