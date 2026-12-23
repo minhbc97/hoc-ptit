@@ -244,8 +244,21 @@ export const chuong1: LectureChapter = {
           <Box kind="formula" title="Vô cùng bé nhân bị chặn bằng 0">
             <MD>{String.raw`\lim_{n\to\infty} u_n = 0 \ \text{ và } \ |v_n| \le M \implies \lim_{n\to\infty} u_n v_n = 0`}</MD>
           </Box>
-          <Box kind="formula" title="Nguyên lý kẹp và các giới hạn cần nhớ" source={`${SRC} · tr. 42–45, 65`}>
-            <T>{String.raw`**Kẹp**: nếu $u_n \le v_n \le w_n$ với mọi $n > n_0$ và $\lim u_n = \lim w_n = a$ thì $\lim v_n = a$.`}</T>
+          <Box kind="theorem" title="Nguyên lý kẹp" source={`${SRC} · tr. 42`}>
+            <T>{String.raw`Nếu $u_n \le v_n \le w_n$ với mọi $n > n_0$ và $\lim u_n = \lim w_n = a$ thì $\lim v_n = a$.`}</T>
+            <T>{String.raw`**Hình dung**: $u_n$ là sàn, $w_n$ là trần, $v_n$ bị nhốt ở giữa. Khi $n$ lớn, sàn và trần cùng dồn về điểm $a$, khoảng hở giữa chúng nhỏ dần về $0$. $v_n$ không ra khỏi khoảng hở đó được, nên cũng bị ép về $a$.`}</T>
+          </Box>
+          <Box kind="tip" title="Khi nào và cách dùng nguyên lý kẹp">
+            <T>{String.raw`Dùng khi $v_n$ khó tính trực tiếp (có $\sin$, $\cos$, $\arctan$, phần nguyên, hoặc là tổng $n$ số hạng) nhưng dễ chặn trên và chặn dưới bằng biểu thức đơn giản hơn.`}</T>
+            <UL
+              items={[
+                String.raw`**Bước 1**: tìm chặn dưới $u_n$ và chặn trên $w_n$ đơn giản, sao cho $u_n \le v_n \le w_n$.`,
+                String.raw`**Bước 2**: tính $\lim u_n$ và $\lim w_n$.`,
+                String.raw`**Bước 3**: hai giới hạn **bằng nhau** thì kết luận. Khác nhau thì kẹp quá lỏng, phải chọn lại chặn.`,
+              ]}
+            />
+          </Box>
+          <Box kind="formula" title="Các giới hạn cần nhớ" source={`${SRC} · tr. 43–45, 65`}>
             <MD>{String.raw`\lim_{n\to\infty} a^n = 0 \ (|a| < 1), \qquad \lim_{n\to\infty} \sqrt[n]{a} = 1 \ (a > 0), \qquad \lim_{n\to\infty} \sqrt[n]{n} = 1`}</MD>
             <MD>{String.raw`\lim_{n\to\infty} \frac{a^n}{n^\alpha} = +\infty \ (a > 1), \qquad \lim_{n\to\infty} \frac{a^n}{n!} = 0 \ (\forall a)`}</MD>
             <T>{String.raw`Thứ tự tăng nhanh khi $n \to \infty$: $\ln n \ll n^\alpha \ll a^n \ll n!$ (với $\alpha > 0$, $a > 1$).`}</T>
@@ -260,21 +273,44 @@ export const chuong1: LectureChapter = {
               </>
             }
             steps={[
-              <Step key="1" title="Câu a">
-                <T>{String.raw`Vì $0 \le \arctan n^2 < \frac{\pi}{2}$ và $n > 0$:`}</T>
-                <MD>{String.raw`0 \le \frac{\arctan n^2}{n} \le \frac{\pi}{2n} \longrightarrow 0 \implies \lim_{n\to\infty} \frac{\arctan n^2}{n} = 0`}</MD>
+              <Step key="1" title="Câu a, chặn tử số">
+                <T>{String.raw`Tử số $\arctan n^2$ không rút gọn được, nhưng hàm $\arctan$ luôn cho giá trị trong $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$. Ở đây $n^2 \ge 0$ nên $0 \le \arctan n^2 < \frac{\pi}{2}$.`}</T>
               </Step>,
-              <Step key="2" title="Câu b, kẹp từng số hạng">
-                <T>{String.raw`Với $k = 1, \dots, n$: $n^2 + 1 \le n^2 + k \le n^2 + n$. Nghịch đảo thì đổi chiều:`}</T>
+              <Step key="2" title="Câu a, chia cho $n$ rồi kẹp">
+                <T>{String.raw`Chia cả ba vế cho $n > 0$ (số dương nên không đổi chiều):`}</T>
+                <MD>{String.raw`0 \le \frac{\arctan n^2}{n} < \frac{\pi}{2n}`}</MD>
+                <T>{String.raw`Sàn là $0$, trần $\frac{\pi}{2n} \to 0$ (hằng số chia cho $n$). Hai đầu cùng về $0$ nên $\lim \frac{\arctan n^2}{n} = 0$. Tử bị chặn, mẫu tăng mãi, nên phân số bị ép về $0$; đây cũng là quy tắc "vô cùng bé nhân bị chặn" ở trên.`}</T>
+              </Step>,
+              <Step key="3" title="Câu b, vì sao không tính thẳng">
+                <T>{String.raw`Đây là tổng $n$ số hạng có mẫu khác nhau, không có công thức rút gọn, và số số hạng tăng theo $n$. Số hạng tổng quát là $\frac{n}{n^2 + k}$ với $k = 1, 2, \dots, n$.`}</T>
+              </Step>,
+              <Step key="4" title="Câu b, kẹp từng số hạng">
+                <T>{String.raw`Mẫu nhỏ nhất khi $k = 1$, lớn nhất khi $k = n$: $n^2 + 1 \le n^2 + k \le n^2 + n$. Mẫu càng lớn thì phân số càng nhỏ, nên lật ngược thì đổi chiều:`}</T>
                 <MD>{String.raw`\frac{n}{n^2 + n} \le \frac{n}{n^2 + k} \le \frac{n}{n^2 + 1}`}</MD>
+                <T>{String.raw`Nghĩa là số hạng cuối ($k = n$) nhỏ nhất, số hạng đầu ($k = 1$) lớn nhất.`}</T>
               </Step>,
-              <Step key="3" title="Câu b, cộng $n$ số hạng rồi kẹp">
-                <MD>{String.raw`\frac{n^2}{n^2 + n} \le \sum_{k=1}^{n} \frac{n}{n^2 + k} \le \frac{n^2}{n^2 + 1}`}</MD>
-                <T>{String.raw`Hai đầu đều tiến về $1$ vì $\frac{n^2}{n^2 + n} = \frac{1}{1 + 1/n}$ và $\frac{n^2}{n^2 + 1} = \frac{1}{1 + 1/n^2}$.`}</T>
+              <Step key="5" title="Câu b, cộng $n$ bất đẳng thức">
+                <T>{String.raw`Ý chính: tổng của $n$ số luôn nằm giữa $n \times$ (số nhỏ nhất) và $n \times$ (số lớn nhất). Giống một lớp 3 bạn, mỗi bạn được từ 5 đến 9 điểm thì tổng điểm nằm giữa $3 \times 5 = 15$ và $3 \times 9 = 27$.`}</T>
+                <T>{String.raw`**Thử với $n = 3$**: $S_3 = \frac{3}{10} + \frac{3}{11} + \frac{3}{12}$. Số hạng lớn nhất là $\frac{3}{10}$, nhỏ nhất là $\frac{3}{12}$. Thay cả 3 số hạng bằng số lớn nhất, rồi bằng số nhỏ nhất:`}</T>
+                <MD>{String.raw`3 \cdot \frac{3}{12} \le S_3 \le 3 \cdot \frac{3}{10} \quad\text{tức là}\quad 0{,}75 \le S_3 \approx 0{,}823 \le 0{,}9`}</MD>
+                <T>{String.raw`**Với $n$ tổng quát**: có đúng $n$ số hạng, thay hết bằng số hạng nhỏ nhất $\frac{n}{n^2 + n}$ được chặn dưới, thay hết bằng số hạng lớn nhất $\frac{n}{n^2 + 1}$ được chặn trên:`}</T>
+                <MD>{String.raw`n \cdot \frac{n}{n^2 + n} \le \sum_{k=1}^{n} \frac{n}{n^2 + k} \le n \cdot \frac{n}{n^2 + 1}`}</MD>
+                <T>{String.raw`Nhân $n$ vào tử ($n \cdot n = n^2$):`}</T>
+                <MD>{String.raw`\frac{n^2}{n^2 + n} \le S_n \le \frac{n^2}{n^2 + 1}`}</MD>
+                <T>{String.raw`$S_n$ là tổng nhiều phân số khác mẫu nên không tính được; hai đầu chặn chỉ còn **một** phân số, tính giới hạn rất dễ.`}</T>
+              </Step>,
+              <Step key="6" title="Câu b, tính giới hạn hai đầu">
+                <T>{String.raw`Chia tử và mẫu cho $n^2$:`}</T>
+                <MD>{String.raw`\frac{n^2}{n^2 + n} = \frac{1}{1 + \frac{1}{n}} \to 1, \qquad \frac{n^2}{n^2 + 1} = \frac{1}{1 + \frac{1}{n^2}} \to 1`}</MD>
+                <T>{String.raw`Hai đầu cùng về $1$ nên tổng tiến về $1$. Trực giác: mỗi số hạng xấp xỉ $\frac{n}{n^2} = \frac{1}{n}$, có $n$ số hạng nên tổng xấp xỉ $n \cdot \frac{1}{n} = 1$; nguyên lý kẹp biến nhận xét đó thành chứng minh.`}</T>
               </Step>,
             ]}
             answer="a) $0$; b) $1$"
           />
+          <Box kind="trap" title="Không lấy giới hạn từng số hạng rồi cộng">
+            <T>{String.raw`Ở câu b, mỗi số hạng $\frac{n}{n^2 + k} \to 0$, nhưng tổng **không** bằng $0$. Quy tắc "giới hạn của tổng bằng tổng các giới hạn" chỉ đúng khi số số hạng cố định; ở đây số số hạng là $n$, tăng theo $n$.`}</T>
+            <T>{String.raw`Mẹo cho dạng tổng $n$ số hạng: chặn dưới bằng $n \times$ (số hạng nhỏ nhất), chặn trên bằng $n \times$ (số hạng lớn nhất). Hai giới hạn trùng nhau thì xong.`}</T>
+          </Box>
         </>
       ),
     },
