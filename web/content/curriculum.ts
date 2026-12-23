@@ -68,7 +68,29 @@ export const curriculum: Semester[] = [
     subjects: [
       { slug: "nhap-mon-elearning", name: "Nhập môn E-learning", status: "da-xong", official: `${N1K1}/01_Nhap_Mon_ELearning` },
       { slug: "tin-hoc-co-so-1", name: "Tin học cơ sở 1", status: "da-xong", official: `${N1K1}/02_Tin_Hoc_Co_So_1` },
-      { slug: "vat-ly-1", name: "Vật lý 1", status: "da-xong", official: `${N1K1}/03_Vat_Ly_1`, refs: [`${GH}/Năm 1/Vật lý 1`] },
+      {
+        slug: "vat-ly-1",
+        name: "Vật lý 1",
+        status: "da-xong",
+        official: `${N1K1}/03_Vat_Ly_1`,
+        refs: [`${GH}/Năm 1/Vật lý 1`],
+        // Tên chương theo đề cương BAS1224 và giáo trình Vật lý 1 và TN (2023)
+        chapters: [
+          { slug: "chuong-1", number: 1, title: "Động lực học chất điểm" },
+          { slug: "chuong-2", number: 2, title: "Động lực học hệ chất điểm – vật rắn" },
+          { slug: "chuong-3", number: 3, title: "Năng lượng" },
+          { slug: "chuong-4", number: 4, title: "Trường hấp dẫn" },
+          { slug: "chuong-5", number: 5, title: "Nguyên lý I của nhiệt động học" },
+          { slug: "chuong-6", number: 6, title: "Nguyên lý II của nhiệt động học" },
+          { slug: "chuong-7", number: 7, title: "Trường tĩnh điện" },
+          { slug: "chuong-8", number: 8, title: "Vật dẫn" },
+          { slug: "chuong-9", number: 9, title: "Điện môi" },
+          { slug: "chuong-10", number: 10, title: "Từ trường của dòng điện không đổi" },
+          { slug: "chuong-11", number: 11, title: "Hiện tượng cảm ứng điện từ" },
+          { slug: "chuong-12", number: 12, title: "Vật liệu từ" },
+          { slug: "chuong-13", number: 13, title: "Trường điện từ" },
+        ],
+      },
       {
         slug: "dai-so",
         name: "Đại số",

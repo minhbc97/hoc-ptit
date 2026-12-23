@@ -10,9 +10,13 @@ import { ds3 } from "./dai-so/chuong-3";
 import { ds4 } from "./dai-so/chuong-4";
 import { ds5 } from "./dai-so/chuong-5";
 import { ds6 } from "./dai-so/chuong-6";
+import { vl1 } from "./vat-ly-1/chuong-1";
+import { vl2 } from "./vat-ly-1/chuong-2";
+import { vl3 } from "./vat-ly-1/chuong-3";
+import { vl4 } from "./vat-ly-1/chuong-4";
 
 /** Các chương đã có bài giảng trên web. Thêm chương mới vào đây khi soạn xong. */
-const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5, ds1, ds2, ds3, ds4, ds5, ds6];
+const CHAPTERS: LectureChapter[] = [chuong1, chuong2, chuong3, chuong4, chuong5, ds1, ds2, ds3, ds4, ds5, ds6, vl1, vl2, vl3, vl4];
 
 export const LECTURES: Record<string, string[]> = CHAPTERS.reduce<Record<string, string[]>>((acc, c) => {
   (acc[c.subject] ??= []).push(c.slug);
