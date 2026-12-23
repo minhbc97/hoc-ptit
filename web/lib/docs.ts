@@ -8,8 +8,8 @@ const EMPTY: SubjectDocs = { official: [], reference: [] };
 let cache: DocsIndex | null | undefined;
 
 /**
- * Chỉ mục tài liệu do `npm run scan` tạo ra. Không có file (ví dụ khi build trên Vercel,
- * nơi không có kho PDF) thì trả về null và giao diện ghi rõ là chưa quét.
+ * Chỉ mục tài liệu do `npm run scan` tạo ra, được commit lên git để web công khai cũng có danh sách.
+ * Không có file thì trả về null và giao diện ghi rõ là chưa quét.
  */
 export function getDocsIndex(): DocsIndex | null {
   if (cache !== undefined) return cache;

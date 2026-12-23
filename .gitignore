@@ -27,7 +27,6 @@ node_modules/
 /web/out/
 /web/next-env.d.ts
 /web/.content-collections/
-/web/content/_generated/
 /web/public/sw.js
 /web/public/swe-worker*.js
 *.tsbuildinfo
